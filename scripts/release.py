@@ -213,6 +213,15 @@ KNOWN_RELEASES = {
             "**Fixed OCR Text Recognition (Tesseract) Install:** Fixed the missing tool error when installing Tesseract so scanned PDFs and image text reading install smoothly (even in the Portable app).",
             "**Fixed LibreOffice Download Error:** Updated the broken LibreOffice link so older Office documents and presentation conversions download and install properly again."
         ]
+    },
+    "2.0.1": {
+        "title": "Format Relay v2.0.1 - Updated What's New Slides in Warm Cream & Flame",
+        "section_title": "🛠️ What Was Fixed in This Update",
+        "intro": "This quick update cleans up the \"What's New\" welcome slides that open after updating Format Relay:",
+        "items": [
+            "**Rebuilt All Welcome Slides for Format Relay:** Replaced leftover old preview pictures with fresh Format Relay slides using our official Warm Cream & Flame look and top navigation bar.",
+            "**Clear, Honest Descriptions:** Updated the slide messages to show our real 2.0 features — Customize Format Wheel, Watch Folders, Format Fields, Ergonomics, and multi-language support."
+        ]
     }
 }
 

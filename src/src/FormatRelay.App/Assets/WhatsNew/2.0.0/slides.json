@@ -4,14 +4,14 @@
     {
       "id": "browser",
       "media": "browser.webp",
-      "poster": 52,
+      "poster": 5,
       "title": "whats_new.2_0_0.browser.title",
       "text": "whats_new.2_0_0.browser.text"
     },
     {
       "id": "flip",
       "media": "flip.webp",
-      "poster": 75,
+      "poster": 6,
       "title": "whats_new.2_0_0.flip.title",
       "text": "whats_new.2_0_0.flip.text"
     },
@@ -34,34 +34,34 @@
     {
       "id": "crop",
       "media": "crop.webp",
-      "poster": 57,
+      "poster": 4,
       "title": "whats_new.2_0_0.crop.title",
       "text": "whats_new.2_0_0.crop.text",
       "localizedMedia": {
         "pt-PT": {
           "media": "pt-PT/crop.webp",
-          "poster": 57
+          "poster": 4
         },
         "pt-BR": {
           "media": "pt-BR/crop.webp",
-          "poster": 57
+          "poster": 4
         }
       }
     },
     {
       "id": "theme",
       "media": "theme.webp",
-      "poster": 28,
+      "poster": 4,
       "title": "whats_new.2_0_0.theme.title",
       "text": "whats_new.2_0_0.theme.text",
       "localizedMedia": {
         "pt-PT": {
           "media": "pt-PT/theme.webp",
-          "poster": 24
+          "poster": 4
         },
         "pt-BR": {
           "media": "pt-BR/theme.webp",
-          "poster": 24
+          "poster": 4
         }
       }
     },
