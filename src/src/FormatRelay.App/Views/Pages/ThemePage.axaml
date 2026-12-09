@@ -95,150 +95,27 @@
       <TextBlock Grid.ColumnSpan="3" Classes="h1" Text="{DynamicResource theme.title}" Margin="0,0,0,18" />
 
       <StackPanel Grid.Row="1" Spacing="16">
-        <!-- Theme Style: FormatRelay Soft vs Material You -->
-        <Border Classes="card">
-          <StackPanel Spacing="12">
-            <DockPanel>
-              <Border DockPanel.Dock="Right" CornerRadius="{DynamicResource SoftRadiusPill}" Background="{DynamicResource AccentSoftBrush}" Padding="8,2"
-                      IsVisible="{Binding IsMaterialYou}">
-                <TextBlock Text="{DynamicResource theme.style.m3_badge}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AccentStrongBrush}" />
-              </Border>
-              <TextBlock Classes="label" Text="{DynamicResource theme.style}" VerticalAlignment="Center" Margin="0" />
-            </DockPanel>
-
-            <Grid ColumnDefinitions="*,12,*" RowDefinitions="Auto">
-              <Button Classes="choice-card"
-                      Classes.selected="{Binding !IsMaterialYou}"
-                      Command="{Binding SetStyleCommand}"
-                      CommandParameter="{x:Static settings:ThemeStyle.Soft}"
-                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
-                      VerticalAlignment="Stretch" VerticalContentAlignment="Stretch">
-                <StackPanel Spacing="6" VerticalAlignment="Top">
-                  <TextBlock Classes="choice-title" Text="{DynamicResource theme.style.Soft}" />
-                  <TextBlock Classes="choice-desc" Text="{DynamicResource theme.style.soft_hint}" TextWrapping="Wrap" />
-                </StackPanel>
-              </Button>
-
-              <Button Grid.Column="2"
-                      Classes="choice-card"
-                      Classes.selected="{Binding IsMaterialYou}"
-                      Command="{Binding SetStyleCommand}"
-                      CommandParameter="{x:Static settings:ThemeStyle.MaterialYou}"
-                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
-                      VerticalAlignment="Stretch" VerticalContentAlignment="Stretch">
-                <StackPanel Spacing="6" VerticalAlignment="Top">
-                  <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                    <TextBlock Classes="choice-title" Text="{DynamicResource theme.style.MaterialYou}" />
-                    <Border CornerRadius="{DynamicResource SoftRadiusPill}" Background="{DynamicResource AccentBrush}" Padding="6,1">
-                      <TextBlock Text="{DynamicResource theme.style.m3_tag}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource OnAccentBrush}" />
-                    </Border>
-                  </StackPanel>
-                  <TextBlock Classes="choice-desc" Text="{DynamicResource theme.style.material_you_hint}" TextWrapping="Wrap" />
-                </StackPanel>
-              </Button>
-            </Grid>
-          </StackPanel>
-        </Border>
-
-        <!-- Appearance Mode: System / Light / Dark -->
-        <Border Classes="card">
-          <StackPanel Spacing="8">
-            <TextBlock Classes="label" Text="{DynamicResource theme.mode}" />
-            <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}" MinWidth="220" AutomationProperties.Name="{DynamicResource theme.mode}" />
-          </StackPanel>
-        </Border>
-
-        <!-- Accent Colour & Curated Presets -->
-        <Border Classes="card">
-          <StackPanel Spacing="12">
-            <TextBlock Classes="label" Text="{DynamicResource theme.accent}" />
-
-            <!-- Vibrant / Classic Swatches -->
-            <TextBlock Classes="caption" Text="{DynamicResource theme.presets_vibrant}" FontWeight="SemiBold" Margin="0,2,0,0" />
-            <ListBox x:Name="AccentSwatches" ItemsSource="{Binding Swatches}" SelectedItem="{Binding Accent, Mode=TwoWay}"
-                     Background="Transparent" BorderThickness="0" Padding="0"
-                     AutomationProperties.Name="{DynamicResource theme.accent}">
-              <ListBox.Styles>
-                <Style Selector="ListBoxItem">
-                  <Setter Property="Padding" Value="4" />
-                  <Setter Property="Margin" Value="0,0,4,4" />
-                  <Setter Property="Template">
-                    <ControlTemplate>
-                      <Border x:Name="SelectionRing" CornerRadius="999" BorderThickness="2" BorderBrush="Transparent" Padding="3">
-                        <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
-                      </Border>
-                    </ControlTemplate>
-                  </Setter>
-                </Style>
-                <Style Selector="ListBoxItem:selected /template/ Border#SelectionRing">
-                  <Setter Property="BorderBrush" Value="{DynamicResource TextPrimaryBrush}" />
-                </Style>
-                <Style Selector="ListBoxItem:focus-visible /template/ Border#SelectionRing">
-                  <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                </Style>
-              </ListBox.Styles>
-              <ListBox.ItemsPanel>
-                <ItemsPanelTemplate>
-                  <WrapPanel />
-                </ItemsPanelTemplate>
-              </ListBox.ItemsPanel>
-              <ListBox.ItemTemplate>
-                <DataTemplate x:DataType="Color">
-                  <Border Width="34" Height="34" CornerRadius="999" ToolTip.Tip="{Binding}" AutomationProperties.Name="{Binding}">
-                    <Border.Background>
-                      <SolidColorBrush Color="{Binding}" />
-                    </Border.Background>
-                    <PathIcon Data="{StaticResource Icon.Check}" Width="16" Height="16"
-                              Foreground="{DynamicResource OnAccentBrush}"
-                              IsVisible="{Binding $parent[ListBoxItem].IsSelected}" />
-                  </Border>
-                </DataTemplate>
-              </ListBox.ItemTemplate>
-            </ListBox>
-
-            <!-- Custom Colour Picker & Hex -->
-            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,2,0,0">
-              <TextBlock Classes="label" VerticalAlignment="Center" Text="{DynamicResource theme.custom_color}" Margin="0" />
-              <ColorPicker x:Name="AccentPicker" Color="{Binding Accent, Mode=TwoWay}" IsAlphaEnabled="False"
-                           MinHeight="40" MinWidth="90"
-                           IsAlphaVisible="False" IsColorSpectrumVisible="True" IsColorPaletteVisible="False"
-                           IsColorComponentsVisible="False" IsColorModelVisible="False" IsColorPreviewVisible="True"
-                           FlowDirection="LeftToRight" AutomationProperties.Name="{DynamicResource theme.custom_color}" />
-              <TextBox Text="{Binding AccentHex}" Width="120" PlaceholderText="#7F77DD" FlowDirection="LeftToRight"
-                       AutomationProperties.Name="{DynamicResource theme.custom_color}" />
+        <!-- Brand Locked Notice: Warm Cream & Flame Identity -->
+        <Border Classes="card" Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1.5">
+          <DockPanel LastChildFill="True">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="12,0,0,0">
+              <Border Width="20" Height="20" CornerRadius="999" Background="#F4EEE0" BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="1" ToolTip.Tip="Warm Cream (#F4EEE0)" />
+              <Border Width="20" Height="20" CornerRadius="999" Background="#FAF8EC" BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="1" ToolTip.Tip="Alabaster Surface (#FAF8EC)" />
+              <Border Width="20" Height="20" CornerRadius="999" Background="#FFFFFF" BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="1" ToolTip.Tip="Porcelain Card (#FFFFFF)" />
+              <Border Width="20" Height="20" CornerRadius="999" Background="#1A1915" ToolTip.Tip="Obsidian Ink (#1A1915)" />
+              <Border Width="20" Height="20" CornerRadius="999" Background="#EA4122" ToolTip.Tip="Flame Red-Orange (#EA4122)" />
             </StackPanel>
-
-            <!-- Curated Pastel Presets -->
-            <TextBlock Classes="caption" Text="{DynamicResource theme.presets_pastel}" FontWeight="SemiBold" Margin="0,4,0,0" />
-            <ItemsControl ItemsSource="{Binding PastelPresets}">
-              <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                  <!-- Two columns; three while the navigation is collapsed to icons (the page is wider then). The
-                       "wide" class follows the main window's collapsed state, and the styles above set the columns. -->
-                  <UniformGrid Classes="presets"
-                               Classes.wide="{Binding $parent[Window].((vmw:MainWindowViewModel)DataContext).IsNavCollapsed}" />
-                </ItemsPanelTemplate>
-              </ItemsControl.ItemsPanel>
-              <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="vm:ThemePageViewModel+PresetItem">
-                  <Button Classes="preset-pill" Margin="0,0,6,6"
-                          Command="{Binding $parent[ItemsControl].((vm:ThemePageViewModel)DataContext).PickPresetCommand}"
-                          CommandParameter="{Binding}">
-                    <DockPanel>
-                      <Border DockPanel.Dock="Left" Width="18" Height="18" CornerRadius="999" Margin="0,0,8,0"
-                              BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="1">
-                        <Border.Background>
-                          <SolidColorBrush Color="{Binding Color}" />
-                        </Border.Background>
-                      </Border>
-                      <TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontSize="12" FontWeight="Medium"
-                                 TextTrimming="CharacterEllipsis" />
-                    </DockPanel>
-                  </Button>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </StackPanel>
+            <StackPanel Spacing="4">
+              <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Border Background="{DynamicResource TextPrimaryBrush}" CornerRadius="4" Padding="6,2">
+                  <TextBlock Text="BRAND LOCKED" FontSize="10" FontWeight="Bold" Foreground="#FAF8EC" />
+                </Border>
+                <TextBlock Text="Warm Cream &amp; Flame Aesthetic" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+              </StackPanel>
+              <TextBlock Classes="caption" TextWrapping="Wrap"
+                         Text="Format Relay permanently preserves Code &amp; Chaos Studio's Warm Cream &amp; Flame light identity. Adjust your layout softness, wheel transparency, motion, and zoom below." />
+            </StackPanel>
+          </DockPanel>
         </Border>
 
         <!-- Softness / Corner Radius -->

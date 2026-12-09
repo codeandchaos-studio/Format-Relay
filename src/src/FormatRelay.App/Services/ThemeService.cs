@@ -72,23 +72,15 @@ public sealed class ThemeService(IPlatformServices platform)
         var app = Application.Current ?? throw new InvalidOperationException("No application.");
         var res = app.Resources;
 
-        CurrentStyle = theme.Style;
+        // Permanently lock Code & Chaos Studio's Warm Cream & Flame identity across the app.
+        theme.Style = ThemeStyle.Soft;
+        theme.Mode = ThemeMode.Light;
+        theme.PresetKey = "";
+        theme.Accent = SoftPalette.DefaultAccent;
+        CurrentStyle = ThemeStyle.Soft;
 
         app.RequestedThemeVariant = ThemeVariant.Light;
-
-        // Determine effective accent colors:
-        // If a coordinated light/dark preset is active, use its respective variant colors.
-        ThemePreset? preset = null;
-        if (!string.IsNullOrEmpty(theme.PresetKey))
-            preset = Presets.FirstOrDefault(p => string.Equals(p.Key, theme.PresetKey, StringComparison.OrdinalIgnoreCase));
-
-        if (theme.Accent == "#E5A93C" || theme.Accent == "#6366F1" || string.IsNullOrWhiteSpace(theme.Accent))
-            theme.Accent = SoftPalette.DefaultAccent;
-        var defaultColor = Color.Parse(SoftPalette.DefaultAccent);
-        var baseColor = Color.TryParse(theme.Accent, out var parsed) ? parsed : defaultColor;
-
-        var lightAccent = preset?.LightColor ?? baseColor;
-        var darkAccent = preset?.DarkColor ?? baseColor;
+        var baseColor = Color.Parse(SoftPalette.DefaultAccent);
 
         // Radii, fonts, flow direction
         SoftPalette.ApplyCornerRadius(res, theme.CornerRadius);
@@ -97,66 +89,14 @@ public sealed class ThemeService(IPlatformServices platform)
         AnnotationFonts.Use(language);
         SoftPalette.ApplyFlowDirection(res, language);
 
-        if (theme.Style == ThemeStyle.MaterialYou)
-        {
-            var lightPalette = MaterialYouPalette.Generate(lightAccent, isDark: false);
-            var darkPalette = MaterialYouPalette.Generate(darkAccent, isDark: true);
+        SoftPalette.ApplyAccent(res, baseColor);
+        ApplyCustom(res, ThemeVariant.Light, custom?.Light);
+        ApplyCustom(res, ThemeVariant.Dark, custom?.Dark);
 
-            var lightDict = lightPalette.ToResourceDictionary();
-            var darkDict = darkPalette.ToResourceDictionary();
-
-            ApplyCustomOverrides(lightDict, custom?.Light);
-            ApplyCustomOverrides(darkDict, custom?.Dark);
-
-            res.ThemeDictionaries[ThemeVariant.Light] = lightDict;
-            res.ThemeDictionaries[ThemeVariant.Dark] = darkDict;
-
-            // Clear top-level accent keys so controls resolve variant-specific roles from ThemeDictionaries
-            SoftPalette.ClearTopLevelAccent(res);
-        }
-        else
-        {
-            if (string.Equals(preset?.Key, "monochrome", StringComparison.OrdinalIgnoreCase))
-            {
-                var lightDict = new ResourceDictionary();
-                var darkDict = new ResourceDictionary();
-                SoftPalette.ApplyMonochromeAccent(lightDict, isDark: false);
-                SoftPalette.ApplyMonochromeAccent(darkDict, isDark: true);
-                ApplyCustomOverrides(lightDict, custom?.Light);
-                ApplyCustomOverrides(darkDict, custom?.Dark);
-                res.ThemeDictionaries[ThemeVariant.Light] = lightDict;
-                res.ThemeDictionaries[ThemeVariant.Dark] = darkDict;
-
-                // Clear top-level so dark mode resolves silvery white and light mode resolves charcoal
-                SoftPalette.ClearTopLevelAccent(res);
-            }
-            else if (preset != null)
-            {
-                var lightDict = new ResourceDictionary();
-                var darkDict = new ResourceDictionary();
-                SoftPalette.ApplyAccent(lightDict, lightAccent);
-                SoftPalette.ApplyAccent(darkDict, darkAccent);
-                ApplyCustomOverrides(lightDict, custom?.Light);
-                ApplyCustomOverrides(darkDict, custom?.Dark);
-                res.ThemeDictionaries[ThemeVariant.Light] = lightDict;
-                res.ThemeDictionaries[ThemeVariant.Dark] = darkDict;
-
-                // Clear top-level so light/dark preset pair resolves correctly under System theme
-                SoftPalette.ClearTopLevelAccent(res);
-            }
-            else
-            {
-                SoftPalette.ApplyAccent(res, baseColor);
-                ApplyCustom(res, ThemeVariant.Light, custom?.Light);
-                ApplyCustom(res, ThemeVariant.Dark, custom?.Dark);
-            }
-        }
-
-        var isMaterialYou = theme.Style == ThemeStyle.MaterialYou;
         if (app.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop)
         {
             foreach (var window in desktop.Windows)
-                window.Classes.Set("material-you", isMaterialYou);
+                window.Classes.Set("material-you", false);
         }
 
         Motion.Configure(theme.ReduceMotion, () => _platform.PrefersReducedMotion);

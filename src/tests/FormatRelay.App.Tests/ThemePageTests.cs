@@ -23,14 +23,20 @@ public class ThemePageTests
     [InlineData("en", ThemeMode.Dark)]
     [InlineData("ar", ThemeMode.Light)]
     [InlineData("ar", ThemeMode.Dark)]
-    public void Visual_picker_and_swatches_stay_in_sync_and_persist(string language, ThemeMode mode)
+    public void Ergonomics_controls_persist_while_brand_palette_stays_locked(string language, ThemeMode mode)
     {
         TestServices.EnsureInitialized(language);
         var directory = Directory.CreateTempSubdirectory("format-relay-theme-").FullName;
         var store = new UserDataStore(directory);
         store.Load();
         store.Settings.Theme.Mode = mode;
+        store.Settings.Theme.Style = ThemeStyle.MaterialYou;
+        store.Settings.Theme.Accent = "#6366F1";
         AppHost.Get<ThemeService>().Apply(store.Settings.Theme, language);
+        Assert.Equal(ThemeMode.Light, store.Settings.Theme.Mode);
+        Assert.Equal(ThemeStyle.Soft, store.Settings.Theme.Style);
+        Assert.Equal("#EA4122", store.Settings.Theme.Accent);
+
         var vm = new ThemePageViewModel(store, AppHost.Get<ILocalizer>(), AppHost.Get<IPlatformServices>());
         var page = new ThemePage { DataContext = vm };
         var window = new Window { Content = page, Width = 940, Height = 700 };
@@ -38,66 +44,22 @@ public class ThemePageTests
         {
             window.Show();
             RenderTests.Pump();
-            var picker = page.FindControl<ColorPicker>("AccentPicker")!;
-            var swatches = page.FindControl<ListBox>("AccentSwatches")!;
-            Assert.Equal(vm.Accent, picker.Color);
-            Assert.False(picker.IsAlphaEnabled);
-            Assert.False(picker.IsColorComponentsVisible);
+            Assert.Null(page.FindControl<ColorPicker>("AccentPicker"));
+            Assert.Null(page.FindControl<ListBox>("AccentSwatches"));
+            var donutOpacity = page.FindControl<Slider>("DonutOpacitySlider")!;
+            Assert.NotNull(donutOpacity);
 
-            // Custom choices outside the palette must survive the list losing its selection.
-            picker.Color = Color.Parse("#287FA3");
+            vm.CornerRadius = 18;
+            vm.DonutOpacity = 80;
+            vm.ReduceMotion = true;
             RenderTests.Pump();
-            Assert.Equal("#287FA3", vm.AccentHex);
-            Assert.Equal("#287FA3", store.Settings.Theme.Accent);
-            Assert.Null(swatches.SelectedItem);
-
-            var swatch = (ListBoxItem)swatches.ContainerFromIndex(1)!;
-            var point = swatch.TranslatePoint(new Point(swatch.Bounds.Width / 2, swatch.Bounds.Height / 2), window)!.Value;
-            window.MouseDown(point, MouseButton.Left);
-            window.MouseUp(point, MouseButton.Left);
-            RenderTests.Pump();
-            Assert.Equal(vm.Swatches[1], picker.Color);
-            Assert.Equal(vm.Swatches[1], swatches.SelectedItem);
-            Assert.True(swatch.IsSelected);
-
-            Assert.True(swatch.Focus());
-            window.KeyPress(Key.Right, RawInputModifiers.None, PhysicalKey.ArrowRight, null);
-            window.KeyRelease(Key.Right, RawInputModifiers.None, PhysicalKey.ArrowRight, null);
-            RenderTests.Pump();
-            Assert.Equal(vm.Accent, picker.Color);
-            Assert.Equal(vm.Accent, swatches.SelectedItem);
-
-            // A colour typed as #RRGGBB moves the picker too.
-            vm.AccentHex = "#2E8B57";
-            RenderTests.Pump();
-            Assert.Equal(Color.Parse("#2E8B57"), picker.Color);
-            Assert.Equal("#2E8B57", store.Settings.Theme.Accent);
-
-            // Open the actual flyout with the keyboard and capture the spectrum for visual review.
-            var button = picker.GetVisualDescendants().OfType<Button>().First();
-            Assert.True(button.Focus());
-            window.KeyPress(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
-            window.KeyRelease(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
-            RenderTests.Pump();
-            Assert.True(button.Flyout!.IsOpen);
-            var content = Assert.IsAssignableFrom<Control>(Assert.IsType<Flyout>(button.Flyout).Content);
-            var spectrum = content.GetVisualDescendants().OfType<ColorSpectrum>().Single();
-            Assert.True(spectrum.Focus(), $"Focusable={spectrum.Focusable}; Visible={spectrum.IsEffectivelyVisible}; Enabled={spectrum.IsEffectivelyEnabled}; Bounds={spectrum.Bounds}");
-            var before = vm.Accent;
-            window.KeyPress(Key.Right, RawInputModifiers.None, PhysicalKey.ArrowRight, null);
-            window.KeyRelease(Key.Right, RawInputModifiers.None, PhysicalKey.ArrowRight, null);
-            RenderTests.Pump();
-            Assert.NotEqual(before, vm.Accent);
-            Assert.Equal(vm.Accent, picker.Color);
-            Assert.Equal(vm.AccentHex, store.Settings.Theme.Accent);
-            RenderTests.Save(window, $"theme-picker-{language}-{mode}.png");
-            button.Flyout.Hide();
 
             var restored = new UserDataStore(directory);
             restored.Load();
-            Assert.Equal(store.Settings.Theme.Accent, restored.Settings.Theme.Accent);
-            var restoredVm = new ThemePageViewModel(restored, AppHost.Get<ILocalizer>(), AppHost.Get<IPlatformServices>());
-            Assert.Equal(vm.Accent, restoredVm.Accent);
+            Assert.Equal(18, restored.Settings.Theme.CornerRadius);
+            Assert.Equal(0.8, restored.Settings.Donut.Opacity, 2);
+            Assert.True(restored.Settings.Theme.ReduceMotion);
+            Assert.Equal("#EA4122", restored.Settings.Theme.Accent);
         }
         finally
         {

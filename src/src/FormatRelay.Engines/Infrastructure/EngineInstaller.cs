@@ -13,7 +13,9 @@
 using System.Diagnostics;
 using System.Formats.Tar;
 using System.IO.Compression;
+using System.Net;
 using System.Security.Cryptography;
+using System.Text.Json;
 using FormatRelay.Core.Conversion;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -129,6 +131,14 @@ public sealed class EngineInstaller
             .Where(c => !string.Equals(Marker(c), _components[c].Sha256, StringComparison.OrdinalIgnoreCase))
             .Select(c => _components[c])
             .ToList();
+        if (pending.Any(c => c.Kind == "nsis")
+            && Archives.SevenZip.Locate() is null
+            && _components.TryGetValue("7zip", out var sevenZipComponent)
+            && !string.Equals(Marker("7zip"), sevenZipComponent.Sha256, StringComparison.OrdinalIgnoreCase)
+            && !pending.Any(c => c.Id == "7zip"))
+        {
+            pending.Insert(0, sevenZipComponent);
+        }
         var total = Math.Max(1, pending.Sum(c => c.Size));
         long done = 0;
         Directory.CreateDirectory(_root);
@@ -191,45 +201,94 @@ public sealed class EngineInstaller
 
     // ───────────────────────── Download ─────────────────────────
 
+    private const string RemoteManifestUrl =
+        "https://raw.githubusercontent.com/codeandchaos-studio/Format-Relay/main/src/src/FormatRelay.Engines/Infrastructure/engines.json";
+
     private async Task<string> DownloadAsync(EngineComponent component, Action<long> reportBytes, CancellationToken cancellationToken)
     {
         var downloads = Path.Combine(_root, ".downloads");
         Directory.CreateDirectory(downloads);
-        var file = Path.Combine(downloads, $"{component.Id}-{component.Version}{Path.GetExtension(new Uri(component.Url).AbsolutePath)}");
-        var partial = file + ".part";
-
-        using var response = await GetFollowingRedirectsAsync(new Uri(component.Url), cancellationToken);
-        response.EnsureSuccessStatusCode();
-        using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
-        await using (var source = await response.Content.ReadAsStreamAsync(cancellationToken))
-        await using (var target = File.Create(partial))
+        var active = component;
+        var response = await GetFollowingRedirectsAsync(new Uri(active.Url), cancellationToken);
+        if (response.StatusCode == HttpStatusCode.NotFound
+            && await TryFetchLatestComponentAsync(active.Id, cancellationToken) is { } updated
+            && !string.Equals(updated.Url, active.Url, StringComparison.Ordinal))
         {
-            var buffer = new byte[1 << 16];
-            long received = 0;
-            var lastReport = Stopwatch.StartNew();
-            int read;
-            while ((read = await source.ReadAsync(buffer, cancellationToken)) > 0)
+            response.Dispose();
+            active = updated;
+            response = await GetFollowingRedirectsAsync(new Uri(active.Url), cancellationToken);
+        }
+
+        using (response)
+        {
+            response.EnsureSuccessStatusCode();
+            var file = Path.Combine(downloads, $"{active.Id}-{active.Version}{Path.GetExtension(new Uri(active.Url).AbsolutePath)}");
+            var partial = file + ".part";
+            using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+            await using (var source = await response.Content.ReadAsStreamAsync(cancellationToken))
+            await using (var target = File.Create(partial))
             {
-                await target.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
-                hash.AppendData(buffer, 0, read);
-                received += read;
-                if (lastReport.ElapsedMilliseconds > 150)
+                var buffer = new byte[1 << 16];
+                long received = 0;
+                var lastReport = Stopwatch.StartNew();
+                int read;
+                while ((read = await source.ReadAsync(buffer, cancellationToken)) > 0)
                 {
-                    reportBytes(received);
-                    lastReport.Restart();
+                    await target.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
+                    hash.AppendData(buffer, 0, read);
+                    received += read;
+                    if (lastReport.ElapsedMilliseconds > 150)
+                    {
+                        reportBytes(received);
+                        lastReport.Restart();
+                    }
                 }
+                reportBytes(received);
             }
-            reportBytes(received);
-        }
 
-        var actual = Convert.ToHexString(hash.GetHashAndReset());
-        if (!string.Equals(actual, component.Sha256, StringComparison.OrdinalIgnoreCase))
-        {
-            TryDelete(partial);
-            throw new InvalidDataException($"{component.Id}: checksum mismatch (expected {component.Sha256}, got {actual}). The download was discarded.");
+            var actual = Convert.ToHexString(hash.GetHashAndReset());
+            if (!string.Equals(actual, active.Sha256, StringComparison.OrdinalIgnoreCase))
+            {
+                TryDelete(partial);
+                throw new InvalidDataException($"{active.Id}: checksum mismatch (expected {active.Sha256}, got {actual}). The download was discarded.");
+            }
+            File.Move(partial, file, overwrite: true);
+            return file;
         }
-        File.Move(partial, file, overwrite: true);
-        return file;
+    }
+
+    private async Task<EngineComponent?> TryFetchLatestComponentAsync(string componentId, CancellationToken cancellationToken)
+    {
+        try
+        {
+            using var manifestResponse = await GetFollowingRedirectsAsync(new Uri(RemoteManifestUrl), cancellationToken);
+            if (!manifestResponse.IsSuccessStatusCode)
+                return null;
+            await using var stream = await manifestResponse.Content.ReadAsStreamAsync(cancellationToken);
+            using var json = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
+            var runtime = EngineDownloads.DownloadRuntime(EngineDownloads.RuntimeIdentifier, OperatingSystem.IsWindows() ? Environment.OSVersion.Version.Build : 0);
+            JsonElement components;
+            if (runtime == "win-x64")
+                components = json.RootElement.GetProperty("components");
+            else if (json.RootElement.TryGetProperty("platforms", out var platforms) && platforms.TryGetProperty(runtime, out var platform))
+                components = platform.GetProperty("components");
+            else
+                return null;
+            if (!components.TryGetProperty(componentId, out var c))
+                return null;
+            return new EngineComponent(
+                componentId,
+                c.GetProperty("version").GetString()!,
+                c.GetProperty("url").GetString()!,
+                c.GetProperty("sha256").GetString()!,
+                c.GetProperty("size").GetInt64(),
+                c.GetProperty("kind").GetString()!);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _logger.LogDebug(ex, "Remote engine manifest fallback failed for {Component}", componentId);
+            return null;
+        }
     }
 
     /// <summary>
@@ -411,6 +470,12 @@ public sealed class EngineInstaller
     /// </summary>
     private static string MsiProgramFolder(string id, string staging)
     {
+        if (id == "7zip")
+        {
+            var sevenZip = Directory.EnumerateFiles(staging, "7z.exe", SearchOption.AllDirectories).FirstOrDefault()
+                           ?? throw new InvalidDataException("7z.exe not found in the 7-Zip package.");
+            return Path.GetDirectoryName(sevenZip)!;
+        }
         if (id == "calibre")
         {
             var convert = Directory.EnumerateFiles(staging, "ebook-convert.exe", SearchOption.AllDirectories).FirstOrDefault()

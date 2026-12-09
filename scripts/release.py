@@ -110,6 +110,15 @@ def build_executables(version):
         "-o", portable_temp
     ], cwd=SRC_DIR)
 
+    # 2.5 Fetch and bundle core small engines (7-Zip and rhwp + VC++ runtime) into Setup payload
+    run_cmd([
+        "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+        os.path.join(SRC_DIR, "build", "fetch-engines.ps1"),
+        "-Runtime", "win-x64", "-Only", "rhwp,7zip",
+        "-Destination", os.path.join(portable_temp, "engines"),
+        "-RuntimeTo", portable_temp
+    ], cwd=SRC_DIR)
+
     # 3. FormatRelay.Setup
     run_cmd([
         DOTNET_EXE, "publish", os.path.join(SRC_DIR, "src", "FormatRelay.Setup", "FormatRelay.Setup.csproj"),
@@ -181,15 +190,28 @@ KNOWN_RELEASES = {
         ]
     },
     "1.1.0": {
-        "title": "Format Relay v1.1.0 - Presets & Quick-Profiles System",
-        "section_title": "⚡ Added Feature: Presets & Quick-Profiles System",
-        "intro": "In this release, we've activated the complete **Presets & Quick-Profiles** workspace, giving you fast, reusable conversion recipes:",
+        "title": "Format Relay v1.1.0 - Saved Presets & Quick Profiles",
+        "section_title": "✨ What's New in This Update",
+        "intro": "You can now save your favorite conversion settings once and reuse them anytime:",
         "items": [
-            "**Dedicated Presets Navigation:** New **Presets** tab located in the top navigation bar (`[Home] [General] [Presets] [Shortcuts] [Engines] [About]`).",
-            "**Custom Conversion Recipes:** Create, save, and manage custom profiles specifying target output format, encoding quality percentage, dimensions, aspect ratio lock, and image rotation/flip rules.",
-            "**Subfolder Organization Rules:** Route converted outputs into custom subdirectories automatically based on active preset settings.",
-            "**Search & Quick-Start:** Instant in-line search across preset profiles with ready-to-use factory templates.",
-            "**Dynamic Header Version Badge:** The header version badge now dynamically binds to the active app version (`v1.1.0`)."
+            "**New Presets Tab:** A dedicated **Presets** button is now in the top bar so you can create and manage saved conversion recipes.",
+            "**Save Your Exact Settings:** Pick your file format, picture quality, size, rotation, and output folder once and save it as a one-click preset.",
+            "**Quick Search & Templates:** Easily search your saved presets or start from ready-made examples.",
+            "**Live Version Badge:** The app header now always shows your current version number (`v1.1.0`)."
+        ]
+    },
+    "2.0.0": {
+        "title": "Format Relay v2.0.0 - Full App Experience, Smart Automation & Engine Fixes",
+        "section_title": "✨ What's New in Format Relay 2.0",
+        "intro": "This is our biggest update yet! We unlocked all the powerful tools we built for Format Relay, refreshed the top menu so everything is easy to reach, and fixed two tool download errors:",
+        "items": [
+            "**Complete Top Menu:** All tools are now right at the top of the app — **Home, Format Wheel, Presets, Watch Folders, Shortcuts, Fields, Engines, General, Ergonomics, and About**.",
+            "**Customize Your Format Wheel:** You can now choose which formats and saved presets sit on your radial Format Wheel, rearrange slices, and customize both the front and back wheel faces.",
+            "**Watch Folders (Automatic Conversion):** Choose any folder on your computer, and any file you drop into it will convert automatically in the background without opening the app.",
+            "**Format Fields (Hide What You Don't Use):** Keep menus clean by turning specialist file types (like 3D models, CAD drawings, maps, fonts, or older retro formats) on or off anytime.",
+            "**Ergonomics Controls (With Our Signature Look):** Adjust window zoom size, button roundness, Format Wheel transparency, and turn off animations while keeping our warm cream-and-flame colors.",
+            "**Fixed OCR Text Recognition (Tesseract) Install:** Fixed the missing tool error when installing Tesseract so scanned PDFs and image text reading install smoothly (even in the Portable app).",
+            "**Fixed LibreOffice Download Error:** Updated the broken LibreOffice link so older Office documents and presentation conversions download and install properly again."
         ]
     }
 }
@@ -267,8 +289,8 @@ def generate_release_notes(version, release_type=None):
 {items_md}
 
 ### 📦 Release Deliverables
-- `FORMAT_RELAY_{version}_Setup.exe`: Official Windows Installer with frameless wordmark loading animations
-- `FORMAT_RELAY_Portable.exe`: Standalone portable zero-install single executable
+- `FORMAT_RELAY_{version}_Setup.exe`: Official Windows Installer — double-click to install Format Relay on your PC
+- `FORMAT_RELAY_Portable.exe`: Portable App — open and use directly with no installation needed
 """
         return body, title, f"### {sec_title}\n{intro}\n\n{items_md}"
 
@@ -294,66 +316,65 @@ def generate_release_notes(version, release_type=None):
 {custom_content}
 
 ### 📦 Release Deliverables
-- `FORMAT_RELAY_{version}_Setup.exe`: Official Windows Installer with frameless wordmark loading animations
-- `FORMAT_RELAY_Portable.exe`: Standalone portable zero-install single executable
+- `FORMAT_RELAY_{version}_Setup.exe`: Official Windows Installer — double-click to install Format Relay on your PC
+- `FORMAT_RELAY_Portable.exe`: Portable App — open and use directly with no installation needed
 """
             return body, title, custom_content
 
-    # 3. Dynamic Git History Analysis
+    # 3. Dynamic Git History Analysis (Simple Everyday Language)
     prev_tag = get_previous_git_tag(version)
     features, fixes, perf, others = extract_git_commits(prev_tag)
 
     sections = []
     release_title = f"Format Relay v{version}"
 
-    # Single feature scenario
-    if len(features) == 1 and len(fixes) == 0:
+    if len(features) == 1 and len(fixes) == 0 and len(perf) == 0 and len(others) == 0:
         feat_name = features[0]
         release_title = f"Format Relay v{version} - {feat_name}"
-        sections.append(f"""### ⚡ Added Feature: {feat_name}
-In this release, we've added the following feature:
+        sections.append(f"""### ✨ What Was Added
+In this update, we added:
 - **{feat_name}**""")
     else:
         if features:
             if len(features) == 1:
                 release_title = f"Format Relay v{version} - {features[0]}"
             else:
-                release_title = f"Format Relay v{version} - Feature Update"
+                release_title = f"Format Relay v{version} - New Features Update"
             bullets = "\n".join([f"- **{f}**" for f in features])
-            sections.append(f"### ✨ Added Features\n{bullets}")
+            sections.append(f"### ✨ What Was Added\n{bullets}")
 
         if fixes:
             if not features:
-                release_title = f"Format Relay v{version} - Stability & Maintenance Update"
+                release_title = f"Format Relay v{version} - Bug Fixes Update"
             bullets = "\n".join([f"- {fx}" for fx in fixes])
-            sections.append(f"### 🐛 Fixes & Improvements\n{bullets}")
+            sections.append(f"### 🛠️ What Was Fixed\n{bullets}")
 
         if perf:
             bullets = "\n".join([f"- {p}" for p in perf])
-            sections.append(f"### ⚡ Optimizations & Performance\n{bullets}")
+            sections.append(f"### 👍 Made Better\n{bullets}")
 
         if others:
             bullets = "\n".join([f"- {o}" for o in others])
-            sections.append(f"### 🔧 Internal & Maintenance\n{bullets}")
+            sections.append(f"### 📝 Other Updates\n{bullets}")
 
-    # Fallback if no commits were parsed
     if not sections:
-        if release_type == "patch":
-            release_title = f"Format Relay v{version} - Stability & Maintenance Update"
-            sections.append("""### 🐛 Fixes & Maintenance
-- Internal stability enhancements, dependency updates, and engine optimizations.""")
-        elif release_type == "minor":
-            release_title = f"Format Relay v{version} - Feature Update"
-            sections.append("""### ⚡ Added Features
-- New workflow tools and format conversion capabilities.""")
-        elif release_type == "major":
-            release_title = f"Format Relay v{version} - Major Architecture Release"
-            sections.append("""### 🚀 Major Platform Release
-- Major architecture milestones, core engine upgrades, and enhanced conversion workflows.""")
-        else:
-            release_title = f"Format Relay v{version}"
-            sections.append("""### ⚡ Updates & Improvements
-- Official release update by Code & Chaos Studio.""")
+        # Check modified paths so we report factual changes rather than generic AI text
+        try:
+            st = subprocess.run(["git", "status", "--short"], cwd=ROOT_DIR, capture_output=True, text=True).stdout.strip()
+        except Exception:
+            st = ""
+        changed_areas = []
+        if "FormatRelay.App" in st:
+            changed_areas.append("Updated app screens and user controls.")
+        if "FormatRelay.Engines" in st or "engines.json" in st:
+            changed_areas.append("Updated file conversion and tool download support.")
+        if "FormatRelay.Setup" in st or "release.py" in st:
+            changed_areas.append("Updated Windows installer packaging.")
+        if not changed_areas:
+            changed_areas.append("Updated app build with the latest verified changes.")
+        release_title = f"Format Relay v{version} - App Update"
+        bullets = "\n".join([f"- {a}" for a in changed_areas])
+        sections.append(f"### ✨ What Changed in This Update\n{bullets}")
 
     content_sections = "\n\n".join(sections)
     body = f"""# Format Relay v{version}
@@ -367,8 +388,8 @@ In this release, we've added the following feature:
 {content_sections}
 
 ### 📦 Release Deliverables
-- `FORMAT_RELAY_{version}_Setup.exe`: Official Windows Installer with frameless wordmark loading animations
-- `FORMAT_RELAY_Portable.exe`: Standalone portable zero-install single executable
+- `FORMAT_RELAY_{version}_Setup.exe`: Official Windows Installer — double-click to install Format Relay on your PC
+- `FORMAT_RELAY_Portable.exe`: Portable App — open and use directly with no installation needed
 """
     return body, release_title, content_sections
 

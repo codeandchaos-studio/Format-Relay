@@ -69,10 +69,14 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
                 Items =
         [
             new("home", "nav.home", "Icon.Home", typeof(HomePageViewModel)),
-            new("general", "nav.general", "Icon.Settings", typeof(GeneralPageViewModel)),
+            new("toolbar", "nav.toolbar", "Icon.Donut", typeof(ToolbarPageViewModel)),
             new("presets", "nav.presets", "Icon.Tune", typeof(PresetsPageViewModel)),
+            new("watch", "nav.watch", "Icon.Folder", typeof(WatchFoldersPageViewModel)),
             new("triggers", "nav.triggers", "Icon.Keyboard", typeof(TriggersPageViewModel)),
+            new("fields", "nav.fields", "Icon.Shapes", typeof(FieldsPageViewModel)),
             new("engines", "nav.engines", "Icon.Engine", typeof(EnginesPageViewModel)),
+            new("general", "nav.general", "Icon.Settings", typeof(GeneralPageViewModel)),
+            new("theme", "nav.theme", "Icon.Palette", typeof(ThemePageViewModel)),
             new("about", "nav.about", "Icon.Info", typeof(AboutPageViewModel)),
         ];
         foreach (var item in Items)

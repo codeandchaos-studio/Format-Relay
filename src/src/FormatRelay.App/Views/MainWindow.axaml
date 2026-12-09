@@ -5,7 +5,7 @@
         x:DataType="vm:MainWindowViewModel"
         Title="Format Relay"
         Icon="avares://FormatRelay/Assets/Icons/format-relay.ico"
-        Width="1100" Height="780" MinWidth="860" MinHeight="580"
+        Width="1260" Height="800" MinWidth="960" MinHeight="600"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource PageBrush}">
   <Grid RowDefinitions="Auto,*">
@@ -31,15 +31,15 @@
                  HorizontalAlignment="Center" VerticalAlignment="Center">
           <ListBox.ItemsPanel>
             <ItemsPanelTemplate>
-              <StackPanel Orientation="Horizontal" Spacing="4" />
+              <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center" />
             </ItemsPanelTemplate>
           </ListBox.ItemsPanel>
           <ListBox.ItemTemplate>
             <DataTemplate x:DataType="vm:NavItem">
-              <Border Background="Transparent" Padding="14,8" CornerRadius="8">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <PathIcon Classes="navicon" Width="16" Height="16" Data="{Binding Icon}" />
-                  <TextBlock Text="{Binding Title}" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="13" />
+              <Border Background="Transparent" Padding="10,6" CornerRadius="8">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <PathIcon Classes="navicon" Width="14" Height="14" Data="{Binding Icon}" />
+                  <TextBlock Text="{Binding Title}" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="12.5" />
                 </StackPanel>
               </Border>
             </DataTemplate>

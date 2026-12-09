@@ -30,10 +30,10 @@
       "kind": "zip"
     },
     "libreoffice": {
-      "version": "26.2.6",
-      "url": "https://download.documentfoundation.org/libreoffice/stable/26.2.6/win/x86_64/LibreOffice_26.2.6_Win_x86-64.msi",
-      "sha256": "F9877032FD908BEB9C0DDF06DF4AF5C2E85F419C42E14876C4CCE5AAE5FB2660",
-      "size": 373252096,
+      "version": "26.2.7",
+      "url": "https://download.documentfoundation.org/libreoffice/stable/26.2.7/win/x86_64/LibreOffice_26.2.7_Win_x86-64.msi",
+      "sha256": "480FECF759FC6393BD614FBF43753EB95A8198FC1A065D41B727E3B664CD1E59",
+      "size": 373121024,
       "kind": "msi"
     },
     "h2orestart": {
@@ -204,10 +204,10 @@
           "minimumMacOS": "14.0"
         },
         "libreoffice": {
-          "version": "26.2.6",
-          "url": "https://download.documentfoundation.org/libreoffice/stable/26.2.6/mac/x86_64/LibreOffice_26.2.6_MacOS_x86-64.dmg",
-          "sha256": "135B8A95B8133396D54BF8E726DBC0066145EFA0D785963FC3D4592ACBFCFE5B",
-          "size": 308308875,
+          "version": "26.2.7",
+          "url": "https://download.documentfoundation.org/libreoffice/stable/26.2.7/mac/x86_64/LibreOffice_26.2.7_MacOS_x86-64.dmg",
+          "sha256": "26A830205C617CC624B2A83783EF46434A4D6C337C3A873F79C43012171F83DE",
+          "size": 308070986,
           "kind": "dmg"
         }
       }
@@ -244,10 +244,10 @@
           "minimumMacOS": "14.0"
         },
         "libreoffice": {
-          "version": "26.2.6",
-          "url": "https://download.documentfoundation.org/libreoffice/stable/26.2.6/mac/aarch64/LibreOffice_26.2.6_MacOS_aarch64.dmg",
-          "sha256": "94BB3248DF074C225490A8A6D1D9DC87C7D6783DBB7A8E9F0D0C3D94348552AF",
-          "size": 297798926,
+          "version": "26.2.7",
+          "url": "https://download.documentfoundation.org/libreoffice/stable/26.2.7/mac/aarch64/LibreOffice_26.2.7_MacOS_aarch64.dmg",
+          "sha256": "58601808AE2B919C82DC7C4D6A26389DE0E167F344CA48E5B6C9189218EB95AE",
+          "size": 297813809,
           "kind": "dmg"
         }
       }
