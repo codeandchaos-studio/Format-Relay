@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [2.0.1] - 2026-12-09
+### 🛠️ What Was Fixed in This Update
+This quick update cleans up the "What's New" welcome slides that open after updating Format Relay:
+
+- **Rebuilt All Welcome Slides for Format Relay:** Replaced leftover old preview pictures with fresh Format Relay slides using our official Warm Cream & Flame look and top navigation bar.
+- **Clear, Honest Descriptions:** Updated the slide messages to show our real 2.0 features — Customize Format Wheel, Watch Folders, Format Fields, Ergonomics, and multi-language support.
+
+---
 ## [2.0.0] - 2026-12-09
 ### ✨ What's New in Format Relay 2.0
 This is our biggest update yet! We unlocked all the powerful tools we built for Format Relay, refreshed the top menu so everything is easy to reach, and fixed two tool download errors:
