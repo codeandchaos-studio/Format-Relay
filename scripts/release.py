@@ -476,25 +476,24 @@ def publish_github_release(version, notes_content, release_name=None):
 
     if existing_release:
         release_id = existing_release["id"]
-        print(f"Release {tag_name} already exists (ID: {release_id}). Updating release metadata...")
-        req = urllib.request.Request(
+        print(f"Release {tag_name} already exists (ID: {release_id}). Deleting old release so published timestamp resets to now...")
+        del_rel_req = urllib.request.Request(
             f"{release_url}/{release_id}",
-            data=json.dumps(release_payload).encode("utf-8"),
             headers=headers,
-            method="PATCH"
+            method="DELETE"
         )
-        with urllib.request.urlopen(req) as resp:
-            release_data = json.loads(resp.read().decode("utf-8"))
-    else:
-        req = urllib.request.Request(
-            release_url,
-            data=json.dumps(release_payload).encode("utf-8"),
-            headers=headers,
-            method="POST"
-        )
-        with urllib.request.urlopen(req) as resp:
-            release_data = json.loads(resp.read().decode("utf-8"))
-        release_id = release_data["id"]
+        with urllib.request.urlopen(del_rel_req) as resp:
+            pass
+
+    req = urllib.request.Request(
+        release_url,
+        data=json.dumps(release_payload).encode("utf-8"),
+        headers=headers,
+        method="POST"
+    )
+    with urllib.request.urlopen(req) as resp:
+        release_data = json.loads(resp.read().decode("utf-8"))
+    release_id = release_data["id"]
 
     print(f"Release successfully created/updated: {release_data.get('html_url')}")
 
