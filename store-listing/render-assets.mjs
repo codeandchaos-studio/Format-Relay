@@ -387,7 +387,7 @@ function htmlStoreLogo() {
   </body></html>`;
 }
 
-// 2. Hero Banner 1920x1080
+// 2. Hero Banner 1920x1080 (title-free so it complies with Microsoft Store 16:9 Super Hero Art rules)
 function htmlHeroBanner() {
   return `<!DOCTYPE html>
   <html><head><meta charset="utf-8" /><style>${sharedCss}</style></head>
@@ -403,11 +403,11 @@ function htmlHeroBanner() {
                 <div style="font-size: 15px; font-weight: 700; color: ${PALETTE.muted}; margin-top: 6px;">Every file. Ready for what's next.</div>
               </div>
             </div>
-            <h1 style="font-size: 62px; font-weight: 800; line-height: 1.04; letter-spacing: -0.025em; color: ${PALETTE.ink};">
-              Format Relay
+            <h1 style="font-size: 54px; font-weight: 800; line-height: 1.06; letter-spacing: -0.025em; color: ${PALETTE.ink};">
+              Instant Local-First File Conversion
             </h1>
-            <p style="font-size: 23px; line-height: 1.42; color: ${PALETTE.muted}; max-width: 780px;">
-              Instant local-first file conversion at your cursor. Hold Shift and drag on the radial Format Wheel for images, PDFs, Office docs, audio, video, 3D, and CAD.
+            <p style="font-size: 22px; line-height: 1.42; color: ${PALETTE.muted}; max-width: 780px;">
+              Convert directly at your cursor. Hold Shift and drag on the radial Format Wheel for images, PDFs, Office docs, audio, video, 3D, and CAD.
             </p>
             <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
               <span class="pill accent">Cursor Format Wheel</span>
