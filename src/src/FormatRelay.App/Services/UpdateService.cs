@@ -91,13 +91,29 @@ public sealed partial class UpdateService : ObservableObject
     public const string StudioUrl = "https://codeandchaos.dpdns.org/";
 
     /// <summary>
+    /// True when this copy was packaged for the Microsoft Store (<c>-p:FormatRelayStore=true</c> or running inside an
+    /// MSIX package container). Store-managed installs must never self-update via external executables.
+    /// </summary>
+    public static bool IsStoreBuild =>
+        typeof(UpdateService).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+            .Any(a => a.Key == "FormatRelayStore" && a.Value == "true");
+
+    /// <summary>True when updates flow through the Microsoft Store (Store build flag or packaged MSIX identity).</summary>
+    public static bool IsStorePackage { get; } = IsStoreBuild || StorePackage.IsPackaged();
+
+    /// <summary>
+    /// Whether this copy checks GitHub and downloads installers itself (overridden in tests for Store behavior).
+    /// </summary>
+    internal bool StoreManaged { get; init; } = IsStorePackage;
+
+    /// <summary>
     /// True when this copy was installed by Setup on Windows (uninstall.exe; the Inno Setup installer of 1.x put unins000.exe there)
     /// or by install.sh on Linux (.format-relay-package marker containing com.formatrelay.app).
     /// Only then can the new installer update it in place; the portable zip and a copy run from source have no uninstaller.
     /// </summary>
     public static bool IsInstalled { get; } =
-        OperatingSystem.IsWindows() && IsInstalledIn(AppContext.BaseDirectory)
-        || OperatingSystem.IsLinux() && IsLinuxInstalled(AppContext.BaseDirectory);
+        !IsStorePackage && (OperatingSystem.IsWindows() && IsInstalledIn(AppContext.BaseDirectory)
+                            || OperatingSystem.IsLinux() && IsLinuxInstalled(AppContext.BaseDirectory));
 
     internal static bool IsInstalledIn(string folder) =>
         File.Exists(Path.Combine(folder, "uninstall.exe")) || File.Exists(Path.Combine(folder, "unins000.exe"));
@@ -228,6 +244,8 @@ public sealed partial class UpdateService : ObservableObject
     /// </summary>
     internal async Task<bool> RefreshAsync(bool announce, CancellationToken cancellationToken = default)
     {
+        if (StoreManaged)
+            return false;
         try
         {
             var api = RepositoryUrl.TrimEnd('/').Replace("https://github.com/", "https://api.github.com/repos/", StringComparison.OrdinalIgnoreCase)
@@ -303,7 +321,7 @@ public sealed partial class UpdateService : ObservableObject
     /// <summary>Checks shortly after start and then every few hours while <paramref name="enabled"/> says so.</summary>
     public void StartPeriodicChecks(Func<bool> enabled, TimeSpan firstDelay)
     {
-        if (_timer is not null)
+        if (StoreManaged || _timer is not null)
             return;
         _timer = new DispatcherTimer { Interval = firstDelay };
         _timer.Tick += async (_, _) =>
@@ -321,7 +339,7 @@ public sealed partial class UpdateService : ObservableObject
     /// </summary>
     public async Task UpdateAsync()
     {
-        if (IsBusy)
+        if (StoreManaged || IsBusy)
             return;
         if (!InstallsItself)
         {

@@ -568,6 +568,7 @@
   "update.rolled_back_alert": "Couldn't install the update, so Format Relay kept the version you had.\nPress OK to open codeandchaos.dpdns.org and download the new version there.",
   "update.rolled_back_log": "Details are in the log: {0}",
   "update.cancelled": "Update cancelled. Press Update again to install it.",
+  "update.store_managed": "Updates are managed automatically through the Microsoft Store.",
   "update.level.Required": "Required update",
   "update.level.Recommended": "Recommended update",
   "update.level.Optional": "Optional update",

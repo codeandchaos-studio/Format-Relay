@@ -53,7 +53,7 @@ internal static class Program
         StartupDiagnostics.LogUnhandledExceptions(Log);
         Elevation = FormatRelay.Platform.Windows.Elevation.Probe();
         var startup = StartupDiagnostics.Describe(UpdateService.CurrentVersion, Environment.ProcessPath,
-            StartupDiagnostics.InstallKind(UpdateService.IsInstalled, UpdateService.IsReleaseBuild), Elevation,
+            StartupDiagnostics.InstallKind(UpdateService.IsInstalled, UpdateService.IsReleaseBuild, UpdateService.IsStorePackage), Elevation,
             StartupDiagnostics.OperatingSystemText(), args.Length);
         var installerCommand = Options.Quit || Options.UninstallCleanup;
 

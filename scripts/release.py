@@ -146,11 +146,20 @@ def build_executables(version):
     portable_dest = os.path.join(RELEASE_WIN_DIR, "FORMAT_RELAY_Portable.exe")
     shutil.copyfile(os.path.join(single_temp, "FormatRelay.exe"), portable_dest)
 
+    # 6. Microsoft Store unsigned MSIX package (FormatRelay-Store-<version>.msix)
+    run_cmd([
+        "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+        os.path.join(ROOT_DIR, "scripts", "package-msix.ps1"),
+        "-Version", version,
+        "-OutputDir", RELEASE_WIN_DIR
+    ], cwd=ROOT_DIR)
+
     # Clean extraneous files in dist/release/windows
     valid_files = [
         f"FORMAT_RELAY_{version}_Setup.exe",
         "FORMAT_RELAY_Portable.exe",
         f"FormatRelay-{version}-win-Setup.exe",
+        f"FormatRelay-Store-{version}.msix",
         f"FormatRelay-{version}-SHA256SUMS.txt"
     ]
     for f in os.listdir(RELEASE_WIN_DIR):
@@ -160,9 +169,12 @@ def build_executables(version):
             except:
                 pass
 
+    msix_dest = os.path.join(RELEASE_WIN_DIR, f"FormatRelay-Store-{version}.msix")
     print(f"\nGenerated release files in {RELEASE_WIN_DIR}:")
     print(f" - {os.path.basename(output_installer)} ({os.path.getsize(output_installer)} bytes)")
     print(f" - {os.path.basename(portable_dest)} ({os.path.getsize(portable_dest)} bytes)")
+    if os.path.exists(msix_dest):
+        print(f" - {os.path.basename(msix_dest)} ({os.path.getsize(msix_dest)} bytes)")
 
 KNOWN_RELEASES = {
     "1.0.0": {
@@ -498,17 +510,18 @@ def publish_github_release(version, notes_content, release_name=None):
     print(f"Release successfully created/updated: {release_data.get('html_url')}")
 
     import hashlib
-    # 2. Upload assets (Installer, Portable exe, and compatibility mirror for in-app updates)
+    # 2. Upload assets (Installer, Portable exe, Store MSIX if present, and compatibility mirror for in-app updates)
     primary_installer = os.path.join(RELEASE_WIN_DIR, f"FORMAT_RELAY_{version}_Setup.exe")
     portable_exe = os.path.join(RELEASE_WIN_DIR, "FORMAT_RELAY_Portable.exe")
     compat_installer = os.path.join(RELEASE_WIN_DIR, f"FormatRelay-{version}-win-Setup.exe")
+    store_msix = os.path.join(RELEASE_WIN_DIR, f"FormatRelay-Store-{version}.msix")
     checksums_file = os.path.join(RELEASE_WIN_DIR, f"FormatRelay-{version}-SHA256SUMS.txt")
 
     if os.path.exists(primary_installer):
         shutil.copyfile(primary_installer, compat_installer)
 
     with open(checksums_file, "w", encoding="utf-8") as cs_f:
-        for p in [primary_installer, compat_installer, portable_exe]:
+        for p in [primary_installer, compat_installer, portable_exe, store_msix]:
             if os.path.exists(p):
                 with open(p, "rb") as bf:
                     h = hashlib.sha256(bf.read()).hexdigest()
@@ -520,6 +533,8 @@ def publish_github_release(version, notes_content, release_name=None):
         portable_exe,
         checksums_file
     ]
+    if os.path.exists(store_msix):
+        assets_to_upload.append(store_msix)
 
     # Delete any duplicate existing assets
     existing_assets = release_data.get("assets", [])
@@ -595,12 +610,14 @@ def main():
     # Always build fresh executables for version bumps (patch, minor, major) or if binaries are missing
     installer_path = os.path.join(RELEASE_WIN_DIR, f"FORMAT_RELAY_{new_v}_Setup.exe")
     portable_path = os.path.join(RELEASE_WIN_DIR, "FORMAT_RELAY_Portable.exe")
-    if cmd in ["patch", "minor", "major"] or not os.path.exists(installer_path) or not os.path.exists(portable_path):
+    msix_path = os.path.join(RELEASE_WIN_DIR, f"FormatRelay-Store-{new_v}.msix")
+    if cmd in ["patch", "minor", "major"] or not os.path.exists(installer_path) or not os.path.exists(portable_path) or not os.path.exists(msix_path):
         build_executables(new_v)
     else:
         print(f"Found existing release deliverables in {RELEASE_WIN_DIR}:")
         print(f" - {os.path.basename(installer_path)}")
         print(f" - {os.path.basename(portable_path)}")
+        print(f" - {os.path.basename(msix_path)}")
 
     notes, release_title, content_sections = generate_release_notes(new_v, release_type=cmd)
     notes_file = os.path.join(ROOT_DIR, "RELEASE_NOTES.md")

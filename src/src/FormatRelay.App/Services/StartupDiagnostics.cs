@@ -44,9 +44,9 @@ internal static class StartupDiagnostics
         $"FormatRelay {version} starting: {executable ?? "(unknown path)"} ({installKind}), {elevation}, {operatingSystem}, " +
         $"{argumentCount} argument(s)";
 
-    /// <summary>How this copy got here: Setup, a release archive, or a build from source.</summary>
-    public static string InstallKind(bool installed, bool release) =>
-        installed ? "installed" : release ? "portable" : "development build";
+    /// <summary>How this copy got here: Microsoft Store, Setup, a release archive, or a build from source.</summary>
+    public static string InstallKind(bool installed, bool release, bool store = false) =>
+        store ? "microsoft store" : installed ? "installed" : release ? "portable" : "development build";
 
     /// <summary>"Microsoft Windows 10.0.26200 X64".</summary>
     public static string OperatingSystemText() =>

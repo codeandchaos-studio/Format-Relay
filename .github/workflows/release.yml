@@ -1,0 +1,151 @@
+# Builds Windows release packages (Setup .exe, Portable .exe, and unsigned Microsoft Store .msix)
+# on windows-latest and attaches them to the GitHub Release for the pushed v* tag.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing version tag to build and attach (for example v2.0.0)'
+        type: string
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows Release & Store MSIX
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: src/global.json
+
+      - name: Resolve release version
+        id: version
+        shell: pwsh
+        run: |
+          $tag = if ('${{ inputs.tag }}' -ne '') { '${{ inputs.tag }}' } else { '${{ github.ref_name }}' }
+          $version = $tag.TrimStart('v')
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "value=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Build and test solution
+        shell: pwsh
+        working-directory: src
+        run: |
+          ./build/fetch-fonts.ps1
+          ./build/fetch-engines.ps1 -Runtime win-x64 -Only rhwp,7zip
+          dotnet build FormatRelay.slnx -c Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet test tests/FormatRelay.App.Tests/FormatRelay.App.Tests.csproj --no-build -c Release --filter "FullyQualifiedName~UpdateServiceTests|FullyQualifiedName~StartupDiagnosticsTests|FullyQualifiedName~ThemePageTests|FullyQualifiedName~WhatsNewTests"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build Setup and Portable executables
+        shell: pwsh
+        run: |
+          $v = '${{ steps.version.outputs.value }}'
+          $outDir = 'dist\release\windows'
+          $portableDir = 'scratch\ci-portable-extracted'
+          $setupDir = 'scratch\ci-setup-out'
+          $singleDir = 'scratch\ci-singlefile-out'
+          New-Item -ItemType Directory -Force -Path $outDir, $portableDir, $setupDir, $singleDir | Out-Null
+
+          dotnet publish src/src/FormatRelay.App/FormatRelay.App.csproj -c Release -r win-x64 --self-contained true "-p:Version=$v" -p:PublishReadyToRun=true -p:FormatRelayRelease=true -o $portableDir
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet publish src/src/FormatRelay.Cli/FormatRelay.Cli.csproj -c Release -r win-x64 --self-contained true "-p:Version=$v" -p:PublishReadyToRun=true -p:FormatRelayRelease=true -o $portableDir
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem $portableDir -Filter 'lib*.pdb' | Remove-Item -Force
+
+          & ./src/build/fetch-engines.ps1 -Runtime win-x64 -Only rhwp,7zip -Destination (Join-Path $portableDir 'engines') -RuntimeTo $portableDir
+
+          dotnet publish src/src/FormatRelay.Setup/FormatRelay.Setup.csproj -c Release -r win-x64 -p:FormatRelaySetupPublish=true "-p:Version=$v" -o $setupDir
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $setupExe = Join-Path $outDir "FORMAT_RELAY_${v}_Setup.exe"
+          Push-Location src
+          try {
+            dotnet run --no-cache build/tools/make-setup.cs -- (Resolve-Path "..\$setupDir\FormatRelay.Setup.exe").Path (Resolve-Path "..\$portableDir").Path $v (Resolve-Path "..\$outDir").Path\FORMAT_RELAY_${v}_Setup.exe
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          finally {
+            Pop-Location
+          }
+          Copy-Item $setupExe (Join-Path $outDir "FormatRelay-$v-win-Setup.exe") -Force
+
+          dotnet publish src/src/FormatRelay.App/FormatRelay.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true "-p:Version=$v" -o $singleDir
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item (Join-Path $singleDir 'FormatRelay.exe') (Join-Path $outDir 'FORMAT_RELAY_Portable.exe') -Force
+
+      - name: Build Microsoft Store MSIX (MakeAppx)
+        shell: pwsh
+        run: |
+          & ./scripts/package-msix.ps1 -Version '${{ steps.version.outputs.value }}'
+
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          $v = '${{ steps.version.outputs.value }}'
+          $outDir = 'dist\release\windows'
+          $sums = Join-Path $outDir "FormatRelay-$v-SHA256SUMS.txt"
+          $targets = @(
+            "FORMAT_RELAY_${v}_Setup.exe",
+            "FormatRelay-$v-win-Setup.exe",
+            'FORMAT_RELAY_Portable.exe',
+            "FormatRelay-Store-$v.msix"
+          ) | ForEach-Object { Join-Path $outDir $_ } | Where-Object { Test-Path $_ }
+          $targets | ForEach-Object {
+            "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLowerInvariant())  $(Split-Path $_ -Leaf)"
+          } | Set-Content -Path $sums -Encoding ascii
+
+      - name: Upload workflow release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: format-relay-windows-${{ steps.version.outputs.value }}
+          path: dist/release/windows/
+          if-no-files-found: error
+
+      - name: Attach deliverables to GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = '${{ steps.version.outputs.tag }}'
+          $v = '${{ steps.version.outputs.value }}'
+          $files = Get-ChildItem dist/release/windows -File | Where-Object {
+            $_.Name -in @(
+              "FORMAT_RELAY_${v}_Setup.exe",
+              "FormatRelay-$v-win-Setup.exe",
+              'FORMAT_RELAY_Portable.exe',
+              "FormatRelay-Store-$v.msix",
+              "FormatRelay-$v-SHA256SUMS.txt"
+            )
+          } | ForEach-Object FullName
+
+          $exists = $true
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -ne 0) { $exists = $false }
+
+          if ($exists) {
+            gh release upload $tag @files --clobber
+          }
+          else {
+            $changes = ''
+            $changelog = Get-Content CHANGELOG.md -Raw -Encoding utf8
+            if ($changelog -match "(?ms)^## \[$([regex]::Escape($v))\][^\r\n]*\r?\n(.*?)(?=^---|\z)") {
+              $changes = $Matches[1].Trim()
+            }
+            $notesFile = Join-Path $env:RUNNER_TEMP 'release-notes.md'
+            $notesBody = if ($changes) {
+              "# Format Relay v$v`n`n$changes"
+            } else {
+              "# Format Relay v$v`n`nOfficial Windows Setup, Portable, and Microsoft Store MSIX deliverables."
+            }
+            Set-Content -Path $notesFile -Value $notesBody -Encoding utf8
+            gh release create $tag --title "Format Relay v$v" --notes-file $notesFile --verify-tag @files
+          }

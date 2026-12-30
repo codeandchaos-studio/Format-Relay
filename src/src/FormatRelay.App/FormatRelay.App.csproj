@@ -75,5 +75,10 @@
       <_Parameter1>FormatRelayRelease</_Parameter1>
       <_Parameter2>true</_Parameter2>
     </AssemblyAttribute>
+    <!-- Store builds (MSIX) set -p:FormatRelayStore=true: disables external .exe self-updating in favor of Microsoft Store. -->
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(FormatRelayStore)' == 'true'">
+      <_Parameter1>FormatRelayStore</_Parameter1>
+      <_Parameter2>true</_Parameter2>
+    </AssemblyAttribute>
   </ItemGroup>
 </Project>

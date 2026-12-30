@@ -32,6 +32,8 @@ public sealed partial class AboutPageViewModel : ObservableObject, IDisposable
 
     public string Version { get; }
     public string RepositoryUrl { get; } = UpdateService.RepositoryUrl;
+    public bool CanSelfUpdate => !_updates.StoreManaged;
+    public bool IsStoreManaged => _updates.StoreManaged;
 
     /// <summary>"What's new in FormatRelay 2.0": the slides of the newest version up to this one; null when there are none.</summary>
     public string? WhatsNewText { get; }

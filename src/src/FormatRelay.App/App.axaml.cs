@@ -275,6 +275,11 @@ public partial class App : Application
     private static void WatchForUpdates(UserDataStore store)
     {
         var updates = AppHost.Get<UpdateService>();
+        if (updates.StoreManaged)
+        {
+            DispatcherTimer.RunOnce(() => NotifyEngineUpdates(store), TimeSpan.FromSeconds(25));
+            return;
+        }
         updates.RequestApplicationShutdown = Quit;
         // Required: the card every time FormatRelay starts (UpdateFound fires once per run). Recommended: once per version.
         // Optional: no card, the sidebar button only. Frequent releases no longer ask every day.

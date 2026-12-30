@@ -1184,4 +1184,42 @@ public class UpdateServiceTests
         updates.Step = UpdateStep.Cancelled;
         Assert.False(window.ProgressBar.IsVisible);
     }
+
+    [Fact]
+    public async Task Store_managed_updates_skip_github_checks_and_installer_execution()
+    {
+        var requests = 0;
+        var started = false;
+        var updates = new UpdateService(NullLogger<UpdateService>.Instance, new CountingHandler(() => requests++))
+        {
+            StoreManaged = true,
+            InstallsItself = true,
+            StartProcess = _ =>
+            {
+                started = true;
+                return null;
+            },
+        };
+
+        var found = await updates.CheckAsync(TestContext.Current.CancellationToken);
+        updates.StartPeriodicChecks(() => true, TimeSpan.FromMilliseconds(1));
+        await updates.UpdateAsync();
+
+        Assert.Null(found);
+        Assert.False(updates.IsUpdateAvailable);
+        Assert.Equal(0, requests);
+        Assert.False(started);
+    }
+
+    private sealed class CountingHandler(Action onSend) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            onSend();
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""{"tag_name":"v9.9.9","assets":[]}""", Encoding.UTF8, "application/json"),
+            });
+        }
+    }
 }

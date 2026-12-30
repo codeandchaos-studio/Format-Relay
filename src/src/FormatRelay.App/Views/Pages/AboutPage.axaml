@@ -63,24 +63,27 @@
       <Border Classes="card update-card">
         <StackPanel Spacing="12">
           <TextBlock Classes="h2" Text="{DynamicResource about.updates}" />
-          <ToggleSwitch Content="{DynamicResource general.check_updates}" IsChecked="{Binding CheckForUpdates}" />
-          <WrapPanel>
-            <Button Command="{Binding CheckNowCommand}" Margin="0,0,10,0">
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <!-- Turns while the check runs (Spin.IsActive follows CheckNowCommand.IsRunning; the code is in Controls/Spin.cs). -->
-                <PathIcon c:Spin.IsActive="{Binding CheckNowCommand.IsRunning}"
-                          Width="13" Height="13" Data="{StaticResource Icon.Refresh}" />
-                <TextBlock Text="{DynamicResource general.check_now}" />
-              </StackPanel>
-            </Button>
-            <Button Classes="accent" Command="{Binding DownloadUpdateCommand}" IsVisible="{Binding UpdateAvailable}" Margin="0,0,10,0">
-              <StackPanel Orientation="Horizontal" Spacing="6">
-                <PathIcon Width="13" Height="13" Data="{StaticResource Icon.Download}" />
-                <TextBlock Text="{Binding UpdateButtonText}" />
-              </StackPanel>
-            </Button>
-            <TextBlock Classes="muted" VerticalAlignment="Center" Text="{Binding UpdateStatus}" />
-          </WrapPanel>
+          <TextBlock Classes="muted" TextWrapping="Wrap" Text="{DynamicResource update.store_managed}" IsVisible="{Binding IsStoreManaged}" />
+          <StackPanel Spacing="12" IsVisible="{Binding CanSelfUpdate}">
+            <ToggleSwitch Content="{DynamicResource general.check_updates}" IsChecked="{Binding CheckForUpdates}" />
+            <WrapPanel>
+              <Button Command="{Binding CheckNowCommand}" Margin="0,0,10,0">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <!-- Turns while the check runs (Spin.IsActive follows CheckNowCommand.IsRunning; the code is in Controls/Spin.cs). -->
+                  <PathIcon c:Spin.IsActive="{Binding CheckNowCommand.IsRunning}"
+                            Width="13" Height="13" Data="{StaticResource Icon.Refresh}" />
+                  <TextBlock Text="{DynamicResource general.check_now}" />
+                </StackPanel>
+              </Button>
+              <Button Classes="accent" Command="{Binding DownloadUpdateCommand}" IsVisible="{Binding UpdateAvailable}" Margin="0,0,10,0">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <PathIcon Width="13" Height="13" Data="{StaticResource Icon.Download}" />
+                  <TextBlock Text="{Binding UpdateButtonText}" />
+                </StackPanel>
+              </Button>
+              <TextBlock Classes="muted" VerticalAlignment="Center" Text="{Binding UpdateStatus}" />
+            </WrapPanel>
+          </StackPanel>
         </StackPanel>
       </Border>
     </Grid>

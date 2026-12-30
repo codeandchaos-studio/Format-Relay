@@ -35,3 +35,22 @@ The user maintains the official Code & Chaos website portal in a separate chat t
     `Website Update: Yes — tell your website chat "update website from latest release" so it updates automatically from GitHub and the portal.`
   - **When only internal/local work was done with no new public release:**
     `Website Update: No — no need to update the website right now.`
+
+---
+
+## 4. Microsoft Store Update Confirmation & Steps (Mandatory)
+At the end of EVERY update, feature addition, bug fix, glitch fix, error fix, or version build, right after `Website Update:`, include a dedicated `Store Update:` status and clean Partner Center steps when a new version was built:
+- **When a new version or Store `.msix` build was produced (`FormatRelay-Store-<version>.msix`):**
+  `Store Update: Yes — upload FormatRelay-Store-<version>.msix to Microsoft Partner Center (Store ID: 9PNJ3M6NBJN7) using these steps:`
+  1. Open **Partner Center > Apps and games > Format Relay (`9PNJ3M6NBJN7`)** and click **Start update** (or open the active submission).
+  2. Go to **Packages**, remove the previous `.msix` if needed, upload `dist/release/windows/FormatRelay-Store-<version>.msix` (x64, Desktop only), and click **Save**.
+  3. Go to **Store listings > English (United States)**, paste the updated **What's new in this version** from `store-listing/listing.md`, and click **Save**.
+  4. Verify **Properties** (`Privacy Policy: https://codeandchaos.dpdns.org/privacy/format-relay`, `Support: codeandchaos.studio@gmail.com`) and **Submission options > Notes for certification**, then click **Submit to the Store**.
+- **When no new version or Store `.msix` build was created:**
+  `Store Update: No — no need to update the Microsoft Store right now.`
+
+---
+
+## 5. Automatic Git Push Rule (Mandatory)
+- Whenever completing code changes, fixes, features, Store setup, or release updates in `j:\Format Relay`, automatically stage, commit, and push to both `origin main` and `origin main:master` after verification without waiting to ask.
+- Every release build (`scripts/release.py`) must automatically generate `FormatRelay-Store-<version>.msix` via `scripts/package-msix.ps1` and attach it alongside the Setup `.exe` and Portable `.exe` on GitHub Releases.

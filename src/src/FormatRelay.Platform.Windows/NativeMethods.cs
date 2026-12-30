@@ -61,8 +61,12 @@ internal static partial class NativeMethods
     public static partial bool SystemParametersInfo(uint action, uint param, [MarshalAs(UnmanagedType.Bool)] out bool value, uint winIni);
 
     // Package queries (appmodel.h, Windows 8+ / PackagePathType_EffectiveExternal: Windows 10 2004+).
+    public const int ERROR_SUCCESS = 0;
     public const int ERROR_INSUFFICIENT_BUFFER = 122;
     public const int PackagePathType_EffectiveExternal = 5;
+
+    [LibraryImport("kernel32.dll", StringMarshalling = StringMarshalling.Utf16)]
+    public static unsafe partial int GetCurrentPackageFullName(ref uint packageFullNameLength, char* packageFullName);
 
     [StructLayout(LayoutKind.Sequential, Pack = 4)]
     public unsafe struct PACKAGE_ID
