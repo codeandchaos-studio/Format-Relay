@@ -1,125 +1,217 @@
 <p align="center">
-  <img src="assets/brand/format-relay-full.png" alt="Format Relay Logo" width="540" />
+  <img src="./docs/media/repo-banner.png" width="760" alt="Format Relay by CODE & CHAOS - Every file. Ready for what's next." />
+</p>
+
+<h1 align="center">Format Relay</h1>
+
+<p align="center">
+  <strong>Every file. Ready for what's next.</strong>
 </p>
 
 <p align="center">
-  <strong>Every file. Ready for what's next.</strong><br>
-  <em>Engineered for instant speed and tactile precision by <strong>Code & Chaos Studio</strong>.</em>
+  <img src="https://img.shields.io/badge/Version-v2.0.0-EA4122?style=flat-square&labelColor=272321" alt="Version v2.0.0" />
+  <img src="https://img.shields.io/badge/Platform-Windows_10_%7C_11_(x64)-C84435?style=flat-square&labelColor=272321" alt="Platform Windows 10 and 11 x64" />
+  <img src="https://img.shields.io/badge/Price-%240.00_Forever-0F7A5A?style=flat-square&labelColor=272321" alt="Price Free Forever" />
+  <img src="https://img.shields.io/badge/Storage-Local--First-F3E9D8?style=flat-square&labelColor=272321" alt="Storage Local-First" />
+  <img src="https://img.shields.io/badge/Telemetry-Zero-F3E9D8?style=flat-square&labelColor=272321" alt="Telemetry Zero" />
+  <img src="https://img.shields.io/badge/License-View--Only_Source-EA4122?style=flat-square&labelColor=272321" alt="License View-Only Source" />
 </p>
 
 <p align="center">
-  <a href="#-the-gta-v-weapon-wheel-mechanic"><img src="https://img.shields.io/badge/Format%20Wheel-GTA%20V%20Tactical%20HUD-6366F1?style=for-the-badge&logoColor=0F172A" alt="Format Wheel" /></a>
-  <a href="#-official-windows-releases"><img src="https://img.shields.io/badge/Version-v1.0.0%20Starter-F59E0B?style=for-the-badge" alt="Version 1.0.0" /></a>
-  <a href="#-studio-identity--ownership"><img src="https://img.shields.io/badge/Studio-Code%20%26%20Chaos-B45309?style=for-the-badge" alt="Code & Chaos Studio" /></a>
-  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0284C7?style=for-the-badge&logo=windows" alt="Windows 10/11" />
-  <img src="https://img.shields.io/badge/Speed-%3C%200.2s%20Local-10B981?style=for-the-badge" alt="Speed" />
-  <img src="https://img.shields.io/badge/License-Lifetime%20Free%20Proprietary-8B5CF6?style=for-the-badge" alt="Lifetime Free" />
+  <a href="https://formatrelay.codeandchaos.dpdns.org/">
+    <img src="./docs/media/badge-official-portal.svg" height="50" alt="Get Format Relay on the Official Portal" />
+  </a>
+  &nbsp;
+  <a href="https://apps.microsoft.com/detail/9PNJ3M6NBJN7">
+    <img src="./docs/media/badge-microsoft-store.svg" height="50" alt="Download from the Microsoft Store" />
+  </a>
 </p>
 
 ---
 
-## ⚡ Why Format Relay?
+<p align="center">
+  <img src="./docs/media/format-wheel-demo.gif" width="760" alt="Format Relay cursor Format Wheel demo showing Shift plus Drag conversion and Tab face flip" />
+</p>
 
-Traditional file converters force you into an exhausting multi-step ritual: open a browser, search for a sketchy converter, upload your private files, wait in line, solve captchas, and download a zip file.
-
-**Format Relay kills that entire workflow.**
-
-Inspired by the iconic, rapid-fire flick-and-release mechanics of the **GTA V weapon wheel**, Format Relay places a high-performance **Format Wheel** directly under your cursor in Windows. No windows cluttering your desktop, no uploads, and zero cloud delay.
-
-```
- Traditional Web Converter (45s+)     │  Format Relay Tactical Wheel (< 0.2s)
- ─────────────────────────────────────┼──────────────────────────────────────
- 1. Open browser & search tool        │  1. Hold Left Shift + Right Mouse Drag
- 2. Upload file to remote server      │  2. Flick onto target format wedge
- 3. Wait for cloud processing queue   │  3. Release — Done beside original!
- 4. Solve annoying captchas           │     (100% Offline & Private)
- 5. Download & unpack zip             │
-```
+<p align="center">
+  <em>Hold Shift and drag files in Explorer or onto the drop zone to open the radial Format Wheel under your cursor, press Tab to flip faces, and release to convert locally.</em>
+</p>
 
 ---
 
-## 🎮 The GTA V Weapon-Wheel Mechanic
+## Why Format Relay
 
-Converting any file on your computer takes **three intuitive gestures**:
+Most file converters break your focus with browser tabs, slow upload queues, file size caps, and unknown servers handling private documents.
 
-### 1. Select & Drag
-Select one or more files in File Explorer, on your desktop, or anywhere on screen. Hold <kbd>Left Shift</kbd> and slightly drag using your **Right Mouse Button** (or Left Mouse Button).
+**Format Relay** keeps everything on your own Windows PC:
 
-### 2. Aim on the Wheel
-The **Format Wheel HUD** blooms instantly at your cursor coordinates with zero window borders, zero scrollbars, and a sharp tactical reticle. Only the exact formats supported for your specific file type are displayed.
-
-### 3. Flick & Release
-Flick your cursor onto the target wedge (e.g., `JPG`, `PNG`, `PDF`, `WebP`) and let go. In **a fraction of a second**, the converted file appears right beside the original file in the same directory!
-
-> 💡 **Instant Cancellation**: Releasing the mouse button or releasing <kbd>Left Shift</kbd> outside any wedge instantly dismisses the wheel without altering any files.
+- **Convert right where your cursor already is:** Hold `Left Shift` and drag selected files on your desktop or in File Explorer to bloom the radial **Format Wheel** at your pointer. Aim at a target format and release.
+- **No waiting, no cloud queue:** Native `.NET 10` conversion engines run offline across 276 supported formats and write output files right beside your original files or into your chosen folder.
+- **Edit before you convert:** Straighten slanted photos with perspective crop, pixelate or blur private regions, reorder PDF pages, inspect spreadsheet print breaks, or trim multi-cut video clips without opening separate apps.
 
 ---
 
-## 🖥️ Top Navigation Command Center
+## Core Capabilities
 
-Format Relay v1.0 features a custom **Top Navigation Command Deck**:
+<table>
+  <tr>
+    <td width="52%" valign="top">
+      <h3>Cursor Format Wheel &amp; Front/Back Faces</h3>
+      <ul>
+        <li><strong>Shift + Drag Anywhere:</strong> Summon the wheel directly over File Explorer, Desktop, or alternative file managers.</li>
+        <li><strong>Tab Face Flip:</strong> Put everyday formats on the Front face and editing presets or Preset Groups on the Back face.</li>
+        <li><strong>Browser Drag Support:</strong> Drag images or direct file links out of Chrome, Edge, or Firefox straight onto the wheel.</li>
+        <li><strong>Format Fields Toggle:</strong> Hide specialist categories (CAD, 3D, Geospatial, Fonts, Legacy) until you need them.</li>
+      </ul>
+    </td>
+    <td width="48%" align="center" valign="middle">
+      <img src="./docs/media/screen-format-wheel.png" width="100%" alt="Format Relay Format Wheel Customizer screen" />
+    </td>
+  </tr>
+  <tr>
+    <td width="48%" align="center" valign="middle">
+      <img src="./docs/media/watch-folders-demo.gif" width="100%" alt="Format Relay Watch Folders background conversion queue demo" />
+    </td>
+    <td width="52%" valign="top">
+      <h3>Watch Folders &amp; Batch Rename Rules</h3>
+      <ul>
+        <li><strong>Automatic Background Queue:</strong> Drop files into watched directories and Format Relay converts them once file writes finish.</li>
+        <li><strong>Flexible File Routing:</strong> Keep originals in place or archive them automatically into an <code>originals</code> subfolder.</li>
+        <li><strong>Custom Naming Recipes:</strong> Build filename patterns using date, preset, index, text replacements, and live output previews.</li>
+        <li><strong>Built-In CLI Support:</strong> Run folder watchers or batch conversions directly via <code>format-relay</code> on the command line.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
-- **🏠 Home**: Real-time background engine status, live gesture guide, and interactive drag-and-drop testing arena.
-- **⚙️ General Settings**: Output destination configuration (*Beside Original File* vs *Custom Download Folder*), Windows startup autostart, and system tray minimization.
-- **⌨️ Shortcuts**: Clean single-gesture view highlighting the signature **<kbd>Left Shift</kbd> + Right Mouse Drag** trigger.
-- **⚡ Engines (250+ Formats)**: Complete catalog of native conversion pipelines running locally on your hardware.
-- **🛡️ About Studio**: The Code & Chaos Studio story, founder attribution, update notifications, and our lifetime-free guarantee.
+### Built-In Workspaces & Supported Format Matrix
 
----
-
-## 📦 Supported Formats Matrix
-
-All conversions run **100% offline** on your machine with native C#/.NET 10 hardware acceleration:
-
-| Category | Supported Formats | Native Features |
+| Workspace / Category | Supported Formats & Operations | Execution |
 | :--- | :--- | :--- |
-| **🎨 Images** | `PNG`, `JPEG`, `WEBP`, `AVIF`, `TIFF`, `BMP`, `ICO`, `SVG`, `GIF`, `HEIC` | Lossless recompression, quality dials (`70%`, `85%`, `100%`), EXIF preservation |
-| **📄 Documents** | `PDF`, `DOCX (Word)`, `HWPX`, `EPUB`, `TXT`, `Markdown`, `HTML` | Converts Office documents locally with **zero** MS Office or LibreOffice installation |
-| **🎬 Video** | `MP4`, `MP4 720p`, `WEBM`, `MOV`, `MKV`, `AVI`, animated `GIF` | High-speed multi-threaded encoding |
-| **🎧 Audio** | `MP3`, `MP3 320k`, `WAV`, `FLAC`, `AAC`, `OGG` | Bitrate presets, lossless audio preservation |
-| **📊 Data** | `JSON`, `CSV`, `YAML`, `TOML`, `TSV` | Instant schema translation and structured table export |
+| **Images & Camera RAW** | `PNG`, `JPG`, `WEBP`, `AVIF`, `HEIC`, `TIFF`, `BMP`, `ICO`, `JXL`, `PSD`, `RAW` (`CR2`/`NEF`/`ARW`/`DNG`), aspect + perspective crop, pixelate/blur redaction, transparency trim | Built-in offline (`Magick.NET` + `WIC`) |
+| **PDF & Spreadsheets** | Merge, split, compress, reorder/rotate pages, password protection, PDF tables to `XLSX`, `Spreadsheet Print Studio` exact page breaks (`XLSX`, `XLS`, `ODS`, `CSV`, `TSV`) | Built-in offline (`PDFsharp`, `PDFium`, `Ooxml`) |
+| **Documents & E-Books** | `DOCX`, `DOCM`, `HWP` / `HWPX`, `EPUB`, `KEPUB`, `FB2`, `CBZ`, `CBR`, `Markdown`, `HTML`, `EML`, `MSG`, `OFD` | Built-in offline + bundled `rhwp` + optional `LibreOffice` / `Pandoc` / `Calibre` |
+| **Video, Audio & Subtitles** | Trim/cut multi-segment timelines, remove silence, add background audio (`MP4`, `MOV`, `MKV`, `WEBM`, `MP3`, `WAV`, `FLAC`, `OPUS`, `AAC`, `SRT`, `ASS`, `VTT`, `SMI`) | Optional on-demand `FFmpeg` & `Whisper` or user copy |
+| **CAD, 3D, Maps & Fonts** | `DWG` <-> `DXF`, `GLB`/`glTF`/`STL`/`OBJ`/`3MF`/`PLY`/`FBX`, pictures to 3D relief, `GeoJSON`/`KML`/`KMZ`/`GPX`/`Shapefile`, `TTF`/`OTF`/`WOFF`/`WOFF2`, `7z`/`ZIP`/`RAR` | Built-in offline + bundled `7-Zip` |
 
 ---
 
-## 🚀 Official Windows Releases
+## App Screenshot Gallery
 
-The official Windows binaries are built directly into [`dist/release/windows/`](dist/release/windows/):
+<p align="center">
+  <img src="./docs/media/screen-home.png" width="48%" alt="Format Relay Home Drop Zone" />
+  &nbsp;
+  <img src="./docs/media/screen-clip-editor.png" width="48%" alt="Format Relay Built-In Video Clip Editor" />
+</p>
 
-| Binary | Type | Size | Description |
+<details>
+<summary><strong>Inspect Additional App Screens (Watch Folders, Ergonomics, Engines, Presets, Fields)</strong></summary>
+<br />
+<p align="center">
+  <img src="./docs/media/screen-watch-folders.png" width="48%" alt="Format Relay Watch Folders screen" />
+  &nbsp;
+  <img src="./docs/media/screen-ergonomics.png" width="48%" alt="Format Relay Ergonomics controls and Warm Cream & Flame preview" />
+</p>
+<p align="center">
+  <img src="./docs/media/screen-presets.png" width="48%" alt="Format Relay Presets editor" />
+  &nbsp;
+  <img src="./docs/media/screen-engines.png" width="48%" alt="Format Relay Conversion Engines manager" />
+</p>
+<p align="center">
+  <img src="./docs/media/screen-fields.png" width="48%" alt="Format Relay Format Fields toggle list" />
+</p>
+</details>
+
+---
+
+## Get the App
+
+Choose your preferred verified distribution channel:
+
+<p align="center">
+  <a href="https://formatrelay.codeandchaos.dpdns.org/">
+    <img src="./docs/media/badge-official-portal.svg" height="50" alt="Get Format Relay on the Official Portal" />
+  </a>
+  &nbsp;
+  <a href="https://apps.microsoft.com/detail/9PNJ3M6NBJN7">
+    <img src="./docs/media/badge-microsoft-store.svg" height="50" alt="Download from the Microsoft Store" />
+  </a>
+</p>
+
+- **Windows 10 / 11 (x64):** Available via the **Microsoft Store** (Store-signed, Store-managed automatic updates) and the **Official Product Portal** (`https://formatrelay.codeandchaos.dpdns.org/`).
+
+---
+
+## Developer Verification & Specs
+
+<details>
+<summary><strong>Technical Architecture, Solution Modules & Local Storage Paths</strong></summary>
+
+### Architecture Overview
+
+- **Runtime & UI Layer:** `.NET 10` (`net10.0`), `C#`, **Avalonia UI** + Skia rendering in Warm Cream & Flame (`#F4EEE0`, `#FAF8EC`, `#FFFFFF`, `#1A1915`, `#EA4122`).
+- **Solution Modules (`src/src/`):**
+  - `FormatRelay.Core` - `FormatRegistry` (276 format definitions), `FormatFields`, `JobQueue`, `UserDataStore`, `FolderWatcher`, presets, profiles, and JSON source-generation contexts.
+  - `FormatRelay.Engines` - Offline conversion implementations (images, PDF, spreadsheets, OOXML, OFD, CAD, 3D, geospatial, subtitles, fonts, archives) + SHA-256 verified engine downloader (`engines.json`).
+  - `FormatRelay.Platform.Windows` - Win32 input/foreground integration, Explorer selection COM reader, Recycle Bin undo handler, Windows 11 sparse package registration (`FormatRelayExplorerMenu.msix`), and Microsoft Store container detection (`StorePackage.IsPackaged()`).
+  - `FormatRelay.App` - Desktop window command deck, radial Format Wheel HUD, built-in Crop/Hide/PDF/Spreadsheet/Clip editors, and 18+ localized dictionaries (including RTL Arabic).
+  - `FormatRelay.Cli` - Command-line runner (`format-relay`) bundled alongside the desktop executable.
+  - `FormatRelay.Setup` - Self-contained custom Windows installer/uninstaller keeping settings and engines intact on updates.
+
+### Local Storage & Zero-Telemetry Proof
+
+- **Per-User Data Folder (Windows):** `%APPDATA%\Format Relay\` (`settings.json`, `presets.json`, `profiles.json`, `history.json`, `engines\`, `logs\`).
+- **Store Container Behavior:** When packaged via MSIX or `-p:FormatRelayStore=true`, `UpdateService.StoreManaged` disables external installer update checks and downloads so Microsoft Store handles updates exclusively.
+- **No Analytics SDKs:** Zero background telemetry endpoints; network calls occur only for user-requested engine downloads, dragged browser URLs, or standalone update checks.
+
+</details>
+
+### Supported Platforms
+
+| Platform | Architecture | Availability | Delivery Channel |
 | :--- | :--- | :--- | :--- |
-| [**`FORMAT_RELAY_1.0.0_Setup.exe`**](dist/release/windows/FORMAT_RELAY_1.0.0_Setup.exe) | **Full Installer** | ~131 MB | Complete self-contained installer. Configures Start Menu, desktop shortcuts, and silent background tray auto-start. |
-| [**`FORMAT_RELAY_Portable.exe`**](dist/release/windows/FORMAT_RELAY_Portable.exe) | **Standalone Portable** | ~80 MB | Single-file zero-install executable. Run instantly from any folder or USB drive. |
+| **Windows 10 / 11** | `x64` (17763.0+) | **Available (`v2.0.0`)** | [Microsoft Store](https://apps.microsoft.com/detail/9PNJ3M6NBJN7) & [Official Portal](https://formatrelay.codeandchaos.dpdns.org/) |
+| **macOS** | Apple Silicon / Intel | *In Development* | Planned via Official Portal |
+| **Linux** | `x64` / `arm64` | *In Development* | Planned via Official Portal |
+| **Android** | ARM64 | Not Applicable | Desktop Suite Only |
 
 ---
 
-## 🛠️ Architecture & Technology Stack
+## View-Only Source Transparency
 
-Format Relay is engineered from scratch for minimum latency and maximum desktop integration:
-
-1. **Application Core**: .NET 10 (C#) native AOT/ReadyToRun compiled binaries for near-zero startup time.
-2. **Radial HUD Layer**: Borderless, hardware-accelerated Avalonia UI + Skia vector graphics.
-3. **Low-Level Input Hook**: High-precision global mouse and keyboard gesture tracking via native Win32/SharpHook integration.
-4. **Shell Integration**: Direct COM integration with Windows Explorer tabs and desktop worker windows (`WorkerW`/`Progman`).
-
----
-
-## 🛡️ Studio Identity & Ownership
-
-- **Studio**: **CODE & CHAOS STUDIO** *(operating also as Code & Share Studio)*
-- **Core Engineering**: Owned, designed, and developed exclusively by the **three founding developer-owners**.
-- **Official Repository**: [github.com/codeandchaos-studio/Format-Relay](https://github.com/codeandchaos-studio/Format-Relay)
-- **Official Portal**: [codeandchaos.dpdns.org](https://codeandchaos.dpdns.org/)
-- **Pricing**: **100% Free Lifetime Tool** for all users.
+> [!NOTE]
+> **Open Inspection for Trust & Verification:** This source repository is published publicly so developers, security auditors, and end users can inspect Format Relay's offline conversion pipelines, local storage layout, and zero-telemetry design firsthand.
 
 > [!IMPORTANT]
-> **PROPRIETARY SOURCE-AVAILABLE LICENSE:**  
-> This software and source tree are strictly reserved for the founding developer-owners of Code & Chaos Studio.  
-> - **NO CLONING / FORKING**: Public mirroring, scraping, or forking of this repository is strictly prohibited under our license.  
-> - **NO REUSE**: No portion of the source code, UI geometry, or compiled binaries may be repackaged, resold, or redistributed.  
-> - **OFFICIAL UPDATES ONLY**: All feature additions, patches, and release builds are published exclusively through our official studio channels.
+> **Store-Signed & Checksum Verified:** Official Windows builds are delivered exclusively through the Microsoft Store (`9PNJ3M6NBJN7`) and the Official Product Portal (`https://formatrelay.codeandchaos.dpdns.org/`), accompanied by SHA-256 verification manifests.
+
+> [!WARNING]
+> **Prohibited Actions:** Cloning (`git clone`), forking, mirroring, scraping, repackaging, modifying, commercializing, or redistributing any code or assets from this repository is strictly prohibited. Only verified CODE & CHAOS studio owners hold clone and fork access.
+
+> [!CAUTION]
+> **Official Releases Only:** Never run unofficial builds or third-party re-uploads claiming to package Format Relay. Verify integrity or install directly through the Official Portal or Microsoft Store.
+
+---
+
+## Documentation & Policies
+
+- **License Terms:** [`LICENSE`](./LICENSE) (CODE & CHAOS Source-Available View-Only License)
+- **Security & Integrity Policy:** [`SECURITY.md`](./SECURITY.md) (Local-first storage, permissions, checksum verification, disclosure)
+- **App Privacy Disclosure:** [Format Relay Privacy Policy](https://codeandchaos.dpdns.org/privacy/format-relay)
 
 ---
 
 <p align="center">
-  <strong>Format Relay</strong> · Built with passion by <strong>Code & Chaos Studio</strong>
+  <a href="https://codeandchaos.dpdns.org/">
+    <img src="./docs/media/studio-badge.png" width="110" alt="CODE & CHAOS - we build stuff." />
+  </a>
+</p>
+
+<p align="center">
+  <strong>Three Developers &nbsp;|&nbsp; Free Forever &nbsp;|&nbsp; View-Only Source</strong><br />
+  <a href="https://codeandchaos.dpdns.org/">Official Studio Portal</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.instagram.com/_codeandchaos.studio_/">Instagram (@_codeandchaos.studio_)</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://codeandchaos.dpdns.org/privacy/format-relay">Privacy Disclosure</a>
 </p>

@@ -1,43 +1,33 @@
-CODE & CHAOS / CODE & SHARE STUDIO PROPRIETARY SOURCE-AVAILABLE VIEW-ONLY LICENSE
-Copyright (c) 2026 Code & Chaos Studio (Code & Share Studio). All Rights Reserved.
+CODE & CHAOS SOURCE-AVAILABLE VIEW-ONLY LICENSE
+Copyright (c) 2026-2027 CODE & CHAOS. All Rights Reserved.
 
-OWNERSHIP & EXCLUSIVE AUTHORSHIP:
-This software, source code, graphic assets, interface architecture, compiled binaries, 
-and documentation are the exclusive proprietary intellectual property of the three 
-founding developers and owners of Code & Chaos Studio (operating also as Code & Share Studio).
+OFFICIAL STUDIO IDENTITY:
+Publisher / Studio: CODE & CHAOS (we build stuff.)
+Portal: https://codeandchaos.dpdns.org/
+Contact: codeandchaos.studio@gmail.com
 
-STRICT TERMS AND CONDITIONS:
+GRANT OF VIEW-ONLY INSPECTION ACCESS:
+Permission is granted solely to view and read the source code files in this repository directly on the official host for personal study, security verification, and independent audit of privacy and local-first operation.
 
-1. EXCLUSIVE CORE DEVELOPMENT
-   This project is strictly developed, modified, maintained, and updated by the three 
-   designated developer-owners of Code & Chaos Studio. No external contributions, 
-   unauthorized modifications, or third-party alterations are permitted.
+STRICT TERMS AND PROHIBITIONS:
+
+1. EXCLUSIVE AUTHORSHIP AND OWNERSHIP
+   This software, source tree, user interface geometry, graphic artwork, brand identity, compiled packages, and documentation remain the exclusive proprietary intellectual property of the three founding developer-owners of CODE & CHAOS. No license, patent, trademark, or ownership right is transferred by publication of this repository.
 
 2. PROHIBITION OF CLONING AND MIRRORING
-   Cloning (git clone), mirroring, automated scraping, batch downloading, or re-hosting 
-   of this repository and its source tree is strictly prohibited. The repository is 
-   maintained for view-only reference and verification by its owners.
+   Cloning (git clone), mirroring, automated scraping, bulk downloading, or re-hosting of this repository or any subset of its source tree is strictly prohibited. Only verified CODE & CHAOS studio owners hold clone and repository write access.
 
 3. PROHIBITION OF FORKING AND DERIVATIVE WORKS
-   You are expressly forbidden from forking this repository on GitHub or any other hosting 
-   service. Creating derivative works, modifying, adapting, translating, or building competing 
-   software based upon this codebase or its architectural design is strictly prohibited.
+   Forking this repository on GitHub or any other hosting platform is strictly prohibited. Modifying, adapting, translating, refactoring, or creating derivative or competing software based on this codebase or its Format Wheel interface is strictly prohibited.
 
 4. PROHIBITION OF REUSE, REDISTRIBUTION, AND COMMERCIALIZATION
-   No part of this software, whether in source form or compiled binary format, may be 
-   reused, redistributed, repackaged, resold, sublicensed, or integrated into any commercial 
-   or free distribution without explicit, prior written authorization from the owners.
+   No portion of this software, whether in source or compiled executable form, may be copied, reused, redistributed, repackaged, resold, sublicensed, embedded, or bundled into any free or commercial software product or package manager without prior explicit written authorization from CODE & CHAOS.
 
-5. OFFICIAL RELEASES ONLY
-   End-users are authorized only to download and execute official compiled release binaries 
-   published directly by Code & Chaos Studio / Code & Share Studio. All patches, features, 
-   and maintenance updates are delivered exclusively by the core studio team.
+5. OFFICIAL DISTRIBUTION CHANNELS ONLY
+   End users are authorized solely to install and execute official compiled releases published directly by CODE & CHAOS through the Official Product Portal (https://formatrelay.codeandchaos.dpdns.org/), Studio Website (https://codeandchaos.dpdns.org/), or the Microsoft Store (Store ID: 9PNJ3M6NBJN7).
 
 6. PROHIBITION OF REVERSE ENGINEERING
-   Decompilation, disassembly, reverse engineering, or attempting to reconstruct the 
-   source code, internal algorithms, or assets from compiled binaries is strictly forbidden.
+   Decompiling, disassembling, extracting proprietary assets, or reverse engineering compiled binaries beyond non-bypassing public signature verification is strictly prohibited.
 
-DISCLAIMER:
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. 
-IN NO EVENT SHALL CODE & CHAOS STUDIO / CODE & SHARE STUDIO OR ITS FOUNDERS BE LIABLE 
-FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THE SOFTWARE.
+7. NO WARRANTY AND LIMITATION OF LIABILITY
+   THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL CODE & CHAOS OR ITS FOUNDING DEVELOPERS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR IN CONNECTION WITH THE SOFTWARE.

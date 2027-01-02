@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="54" viewBox="0 0 248 54" role="img" aria-label="Get Format Relay on the Official Portal">
+  <rect x="1" y="1" width="246" height="52" rx="10" fill="#EA4122" stroke="#C84435" stroke-width="1.5"/>
+  <g transform="translate(16, 12)">
+    <rect x="0" y="0" width="30" height="30" rx="7" fill="#FAF8EC"/>
+    <path d="M8 7h11c2.2 0 4 1.2 4 3.5H12v12.5H8V7z" fill="#1A1915"/>
+    <path d="M12 13h9.5l3.5 3-3.5 3H12z" fill="#EA4122"/>
+    <path d="M16 19.5h3.5l5 5.5H20.5z" fill="#1A1915"/>
+  </g>
+  <text x="58" y="21" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#FAF8EC" letter-spacing="0.3">Get the App via</text>
+  <text x="58" y="39" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.1">Official Portal</text>
+</svg>
